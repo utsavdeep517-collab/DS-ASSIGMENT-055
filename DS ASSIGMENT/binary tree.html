@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BT | Binary Tree</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=DM+Mono&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --bg:#f4f3ec;
+ --green:#264c3c;
+ --orange:#df7950;
+ --light:#e8e9dc;
+ --text:#27342c;
+ --muted:#858b7e;
+ --white:#fffef9;
+ --border:#dedfd3;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+}
+
+nav{
+ padding:19px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:var(--white);
+ border-bottom:1px solid var(--border);
+}
+
+.brand{
+ font-family:'Space Grotesk';
+ font-weight:700;
+ font-size:22px;
+ letter-spacing:2px;
+}
+
+.brand span{color:var(--orange)}
+
+nav small{
+ color:var(--muted);
+ font-family:'DM Mono';
+ font-size:10px;
+}
+
+.hero{
+ padding:85px 9%;
+ background:var(--green);
+ color:white;
+ display:grid;
+ grid-template-columns:1.3fr .7fr;
+ align-items:center;
+ gap:25px;
+ overflow:hidden;
+}
+
+.eyebrow{
+ color:#d9b89d;
+ font-family:'DM Mono';
+ font-size:11px;
+ letter-spacing:3px;
+ margin-bottom:22px;
+}
+
+.hero h1{
+ font-family:'Space Grotesk';
+ font-size:clamp(70px,11vw,125px);
+ line-height:.85;
+ letter-spacing:-7px;
+}
+
+.hero h1 span{color:#e99a6e}
+
+.hero p{
+ color:#c4d0c7;
+ line-height:1.9;
+ font-size:14px;
+ max-width:480px;
+ margin-top:25px;
+}
+
+.hero button{
+ background:#e99a6e;
+ color:#263a30;
+ border:none;
+ padding:14px 22px;
+ margin-top:27px;
+ font-weight:700;
+ cursor:pointer;
+ border-radius:4px;
+}
+
+.hero-art{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.big-tree{
+ width:230px;
+ height:220px;
+ position:relative;
+}
+
+.bubble{
+ width:48px;
+ height:48px;
+ border-radius:50%;
+ position:absolute;
+ display:grid;
+ place-items:center;
+ background:#e99a6e;
+ color:#263a30;
+ font-weight:800;
+ border:4px solid #ffffff30;
+}
+
+.b1{top:0;left:91px}
+.b2{top:85px;left:22px}
+.b3{top:85px;right:22px}
+.b4{bottom:0;left:0}
+.b5{bottom:0;left:65px}
+.b6{bottom:0;right:65px}
+.b7{bottom:0;right:0}
+
+.tree-line{
+ position:absolute;
+ height:2px;
+ background:#a7b6a7;
+ transform-origin:left;
+}
+
+.t1{top:48px;left:112px;width:100px;transform:rotate(128deg)}
+.t2{top:48px;left:112px;width:100px;transform:rotate(52deg)}
+.t3{top:130px;left:45px;width:75px;transform:rotate(55deg)}
+.t4{top:130px;left:45px;width:75px;transform:rotate(-55deg)}
+.t5{top:130px;left:185px;width:75px;transform:rotate(125deg)}
+.t6{top:130px;left:185px;width:75px;transform:rotate(-125deg)}
+
+.container{
+ max-width:1150px;
+ padding:45px 5%;
+ margin:auto;
+}
+
+.section-label{
+ color:var(--orange);
+ font-family:'DM Mono';
+ font-size:11px;
+ letter-spacing:2px;
+ margin-bottom:12px;
+}
+
+h2{
+ font-family:'Space Grotesk';
+ font-size:29px;
+}
+
+.subtitle{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:8px;
+ line-height:1.8;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:13px;
+ margin-bottom:50px;
+}
+
+.stat{
+ background:var(--white);
+ padding:21px;
+ border:1px solid var(--border);
+ border-radius:7px;
+}
+
+.stat small{
+ color:var(--muted);
+ font-family:'DM Mono';
+ font-size:10px;
+}
+
+.stat strong{
+ display:block;
+ font-family:'Space Grotesk';
+ font-size:30px;
+ margin-top:9px;
+ color:var(--green);
+}
+
+.workspace{
+ margin-top:25px;
+ display:grid;
+ grid-template-columns:300px 1fr;
+ gap:17px;
+}
+
+.panel{
+ background:var(--white);
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:24px;
+}
+
+.panel-title{
+ font-family:'DM Mono';
+ font-size:10px;
+ color:var(--orange);
+ letter-spacing:2px;
+ margin-bottom:16px;
+}
+
+input,select{
+ width:100%;
+ padding:12px;
+ margin:7px 0 14px;
+ border:1px solid var(--border);
+ background:#f8f7f0;
+ border-radius:4px;
+ outline:none;
+ font-family:inherit;
+}
+
+input:focus,select:focus{border-color:var(--orange)}
+
+label{
+ font-size:11px;
+ color:var(--muted);
+}
+
+button{
+ font-family:inherit;
+ cursor:pointer;
+}
+
+.buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+
+.buttons button{
+ padding:12px 5px;
+ border:none;
+ border-radius:4px;
+ font-weight:600;
+ font-size:11px;
+}
+
+.primary{
+ background:var(--green);
+ color:white;
+}
+
+.secondary{
+ background:#e8e9dc;
+ color:var(--green);
+}
+
+.orange{
+ background:#f5e3d7;
+ color:#a34d30;
+}
+
+.wide{grid-column:span 2}
+
+.notice{
+ background:#edf1e8;
+ color:var(--green);
+ border-left:3px solid #729779;
+ padding:13px;
+ margin-top:17px;
+ font-size:11px;
+ line-height:1.7;
+ min-height:48px;
+}
+
+.visual-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+
+.pill{
+ background:#e8e9dc;
+ color:var(--green);
+ padding:7px 12px;
+ border-radius:20px;
+ font-size:10px;
+ font-family:'DM Mono';
+}
+
+.tree-area{
+ width:100%;
+ min-height:330px;
+ overflow-x:auto;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px 0;
+}
+
+svg{
+ min-width:350px;
+ width:100%;
+ max-width:650px;
+ height:320px;
+ overflow:visible;
+}
+
+.edge{
+ stroke:#c6cbbb;
+ stroke-width:2.5;
+}
+
+.tree-node circle{
+ fill:#e8e9dc;
+ stroke:#527761;
+ stroke-width:2;
+ transition:.2s;
+}
+
+.tree-node text{
+ fill:#264c3c;
+ text-anchor:middle;
+ dominant-baseline:middle;
+ font-family:'DM Mono';
+ font-size:14px;
+ font-weight:bold;
+}
+
+.tree-node.highlight circle{
+ fill:var(--orange);
+ stroke:var(--orange);
+}
+
+.tree-node.highlight text{fill:white}
+
+.tree-node.found circle{
+ fill:#91bd8e;
+ stroke:#3f7950;
+ stroke-width:4;
+}
+
+.output{
+ padding:15px;
+ background:#f0f0e7;
+ border-radius:5px;
+ font-family:'DM Mono';
+ font-size:12px;
+ min-height:48px;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin-top:22px;
+}
+
+.info-card{
+ background:var(--light);
+ padding:23px;
+ border-radius:7px;
+}
+
+.info-card small{
+ color:var(--orange);
+ font-family:'DM Mono';
+}
+
+.info-card h3{
+ font-family:'Space Grotesk';
+ margin:12px 0;
+ font-size:19px;
+}
+
+.info-card p{
+ color:#72796e;
+ font-size:12px;
+ line-height:1.8;
+}
+
+.table-wrap{overflow-x:auto;margin-top:20px}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ background:var(--white);
+ font-size:12px;
+}
+
+th{
+ background:var(--green);
+ color:white;
+ text-align:left;
+ padding:15px;
+ font-family:'DM Mono';
+ font-size:10px;
+}
+
+td{
+ padding:15px;
+ border-bottom:1px solid var(--border);
+}
+
+.applications{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+
+.app{
+ background:var(--white);
+ padding:19px;
+ border:1px solid var(--border);
+ border-radius:6px;
+}
+
+.app strong{
+ display:block;
+ color:var(--green);
+ font-size:14px;
+}
+
+.app p{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:7px;
+ line-height:1.6;
+}
+
+.viva{
+ margin-top:45px;
+ background:var(--green);
+ color:white;
+ padding:30px;
+ border-radius:8px;
+}
+
+.viva h2{margin-bottom:20px}
+
+details{
+ padding:15px 0;
+ border-bottom:1px solid #ffffff30;
+}
+
+summary{
+ cursor:pointer;
+ font-size:13px;
+ font-weight:600;
+}
+
+details p{
+ color:#c8d5ca;
+ font-size:12px;
+ line-height:1.8;
+ margin-top:12px;
+}
+
+footer{
+ padding:30px;
+ text-align:center;
+ font-family:'DM Mono';
+ font-size:10px;
+ letter-spacing:2px;
+ color:var(--muted);
+}
+
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr}
+ .hero-art{display:none}
+ .workspace{grid-template-columns:1fr}
+ .info-grid{grid-template-columns:1fr}
+ .applications{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:550px){
+ .stats{grid-template-columns:1fr 1fr}
+ .hero h1{letter-spacing:-4px}
+ nav{padding:17px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="brand">BT<span>.</span></div>
+ <small>DATA STRUCTURES / BINARY TREE</small>
+</nav>
+
+<header class="hero">
+ <div>
+  <div class="eyebrow">01 — DATA STRUCTURES</div>
+  <h1>BINARY<br><span>TREE.</span></h1>
+  <p>
+   A hierarchical data structure where each node has
+   at most two children. Explore its structure, build
+   your own tree and understand its fundamental operations.
+  </p>
+  <button onclick="document.getElementById('playground').scrollIntoView({behavior:'smooth'})">
+   EXPLORE THE TREE ↓
+  </button>
+ </div>
+
+ <div class="hero-art">
+  <div class="big-tree">
+   <div class="tree-line t1"></div>
+   <div class="tree-line t2"></div>
+   <div class="tree-line t3"></div>
+   <div class="tree-line t4"></div>
+   <div class="tree-line t5"></div>
+   <div class="tree-line t6"></div>
+   <div class="bubble b1">A</div>
+   <div class="bubble b2">B</div>
+   <div class="bubble b3">C</div>
+   <div class="bubble b4">D</div>
+   <div class="bubble b5">E</div>
+   <div class="bubble b6">F</div>
+   <div class="bubble b7">G</div>
+  </div>
+ </div>
+</header>
+
+<main class="container">
+
+ <div class="stats">
+  <div class="stat">
+   <small>TOTAL NODES</small>
+   <strong id="count">00</strong>
+  </div>
+  <div class="stat">
+   <small>TREE HEIGHT</small>
+   <strong id="height">00</strong>
+  </div>
+  <div class="stat">
+   <small>LEAF NODES</small>
+   <strong id="leaves">00</strong>
+  </div>
+  <div class="stat">
+   <small>ROOT NODE</small>
+   <strong id="root">NULL</strong>
+  </div>
+ </div>
+
+ <section id="playground">
+  <div class="section-label">02 / INTERACTIVE LAB</div>
+  <h2>Build your binary tree.</h2>
+  <p class="subtitle">
+   This playground uses a Binary Search Tree (BST), a special
+   type of binary tree, to demonstrate insertion, deletion and searching.
+  </p>
+
+  <div class="workspace">
+
+   <div class="panel">
+    <div class="panel-title">TREE OPERATIONS</div>
+
+    <label>ENTER NODE VALUE</label>
+    <input type="number" id="value" placeholder="e.g. 50">
+
+    <div class="buttons">
+     <button class="primary wide" onclick="insert()">+ INSERT NODE</button>
+     <button class="secondary" onclick="search()">SEARCH</button>
+     <button class="orange" onclick="removeNode()">DELETE</button>
+     <button class="secondary wide" onclick="traverse('inorder')">INORDER</button>
+     <button class="secondary" onclick="traverse('preorder')">PREORDER</button>
+     <button class="secondary" onclick="traverse('postorder')">POSTORDER</button>
+     <button class="primary wide" onclick="resetTree()">RESET TREE ↺</button>
+    </div>
+
+    <div class="notice" id="message">
+     Ready. Insert a number to create your tree.
+    </div>
+   </div>
+
+   <div class="panel">
+    <div class="visual-head">
+     <div>
+      <div class="panel-title">LIVE VISUALIZATION</div>
+      <h3 style="font-family:'Space Grotesk'">Tree structure</h3>
+     </div>
+     <span class="pill">BINARY SEARCH TREE</span>
+    </div>
+
+    <div class="tree-area" id="tree"></div>
+
+    <div class="panel-title">ALGORITHM OUTPUT</div>
+    <div class="output" id="output">Your traversal output will appear here.</div>
+   </div>
+
+  </div>
+ </section>
+
+ <section style="margin-top:65px">
+  <div class="section-label">03 / CORE CONCEPTS</div>
+  <h2>Understanding binary trees.</h2>
+  <p class="subtitle">The important elements of a tree structure.</p>
+
+  <div class="info-grid">
+   <article class="info-card">
+    <small>01 / ROOT</small>
+    <h3>Root Node</h3>
+    <p>The first or topmost node of a tree. Every other node descends from the root.</p>
+   </article>
+
+   <article class="info-card">
+    <small>02 / CHILDREN</small>
+    <h3>Left & Right</h3>
+    <p>Each node can have at most two children, called the left child and right child.</p>
+   </article>
+
+   <article class="info-card">
+    <small>03 / LEAF</small>
+    <h3>Leaf Node</h3>
+    <p>A node that has no children. It represents the end of a particular branch.</p>
+   </article>
+
+   <article class="info-card">
+    <small>04 / EDGE</small>
+    <h3>Connection</h3>
+    <p>An edge connects a parent node to its child node.</p>
+   </article>
+
+   <article class="info-card">
+    <small>05 / HEIGHT</small>
+    <h3>Tree Height</h3>
+    <p>The number of edges in the longest path from the root to a leaf. A single-node tree has height zero.</p>
+   </article>
+
+   <article class="info-card">
+    <small>06 / SUBTREE</small>
+    <h3>Smaller Tree</h3>
+    <p>A node together with all its descendants forms a subtree.</p>
+   </article>
+  </div>
+ </section>
+
+ <section style="margin-top:65px">
+  <div class="section-label">04 / TREE TRAVERSAL</div>
+  <h2>Three traversal techniques.</h2>
+  <p class="subtitle">Different ways of visiting every node in a binary tree.</p>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>METHOD</th>
+      <th>ORDER</th>
+      <th>VISIT SEQUENCE</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>Inorder</td><td>Left → Root → Right</td><td>LNR</td></tr>
+     <tr><td>Preorder</td><td>Root → Left → Right</td><td>NLR</td></tr>
+     <tr><td>Postorder</td><td>Left → Right → Root</td><td>LRN</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+
+ <section style="margin-top:65px">
+  <div class="section-label">05 / PERFORMANCE</div>
+  <h2>Time complexity analysis.</h2>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>OPERATION</th>
+      <th>AVERAGE CASE</th>
+      <th>WORST CASE</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>Insertion (BST)</td><td>O(log n)</td><td>O(n)</td></tr>
+     <tr><td>Deletion (BST)</td><td>O(log n)</td><td>O(n)</td></tr>
+     <tr><td>Searching (BST)</td><td>O(log n)</td><td>O(n)</td></tr>
+     <tr><td>Traversal</td><td>O(n)</td><td>O(n)</td></tr>
+     <tr><td>Space (recursive traversal)</td><td>O(h)</td><td>O(n)</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="subtitle">
+   BST average-case figures assume reasonably balanced trees.
+   A highly skewed tree can have height n − 1.
+  </p>
+ </section>
+
+ <section style="margin-top:65px">
+  <div class="section-label">06 / REAL WORLD</div>
+  <h2>Where are binary trees used?</h2>
+
+  <div class="applications">
+   <div class="app"><strong>File Systems</strong><p>Organizing hierarchical information.</p></div>
+   <div class="app"><strong>Databases</strong><p>Tree-based indexing structures.</p></div>
+   <div class="app"><strong>Expression Trees</strong><p>Representing mathematical expressions.</p></div>
+   <div class="app"><strong>Searching</strong><p>Efficient searching using BSTs.</p></div>
+  </div>
+ </section>
+
+ <section class="viva">
+  <div class="section-label" style="color:#e99a6e">07 / EXAM PREPARATION</div>
+  <h2>Binary tree viva questions.</h2>
+
+  <details>
+   <summary>1. What is a binary tree?</summary>
+   <p>A binary tree is a hierarchical data structure in which each node has at most two children.</p>
+  </details>
+
+  <details>
+   <summary>2. What is a binary search tree?</summary>
+   <p>A BST is a binary tree where values in the left subtree are smaller than the node value and values in the right subtree are greater, assuming distinct keys.</p>
+  </details>
+
+  <details>
+   <summary>3. What is the maximum number of nodes at level L?</summary>
+   <p>For a root at level zero, the maximum number of nodes at level L is 2 to the power L.</p>
+  </details>
+
+  <details>
+   <summary>4. What is the maximum number of nodes in a binary tree of height h?</summary>
+   <p>2^(h+1) − 1, when height is measured in edges and the tree is completely filled.</p>
+  </details>
+
+  <details>
+   <summary>5. What are the three depth-first traversal methods?</summary>
+   <p>Inorder, preorder and postorder traversal.</p>
+  </details>
+
+  <details>
+   <summary>6. What is a full binary tree?</summary>
+   <p>A full binary tree is one in which every node has either zero or exactly two children.</p>
+  </details>
+
+  <details>
+   <summary>7. What is a complete binary tree?</summary>
+   <p>All levels are completely filled except possibly the last level, which is filled from left to right.</p>
+  </details>
+
+  <details>
+   <summary>8. What happens when a BST becomes skewed?</summary>
+   <p>Its height can become n − 1, causing searching, insertion and deletion to take O(n) time.</p>
+  </details>
+ </section>
+
+</main>
+
+<footer>
+ BT · BINARY TREE · DATA STRUCTURES & ALGORITHMS
+</footer>
+
+<script>
+let treeRoot=null;
+let foundValue=null;
+
+function Node(value){
+ this.value=value;
+ this.left=null;
+ this.right=null;
+}
+
+function insertValue(node,value){
+ if(!node)return new Node(value);
+
+ if(value<node.value){
+  node.left=insertValue(node.left,value);
+ }else if(value>node.value){
+  node.right=insertValue(node.right,value);
+ }
+
+ return node;
+}
+
+function findValue(node,value){
+ if(!node)return false;
+ if(value===node.value)return true;
+
+ return value<node.value
+ ? findValue(node.left,value)
+ : findValue(node.right,value);
+}
+
+function deleteValue(node,value){
+ if(!node)return null;
+
+ if(value<node.value){
+  node.left=deleteValue(node.left,value);
+ }else if(value>node.value){
+  node.right=deleteValue(node.right,value);
+ }else{
+  if(!node.left)return node.right;
+  if(!node.right)return node.left;
+
+  let successor=node.right;
+
+  while(successor.left)successor=successor.left;
+
+  node.value=successor.value;
+  node.right=deleteValue(node.right,successor.value);
+ }
+
+ return node;
+}
+
+function height(node){
+ if(!node)return -1;
+ return 1+Math.max(height(node.left),height(node.right));
+}
+
+function countNodes(node){
+ if(!node)return 0;
+ return 1+countNodes(node.left)+countNodes(node.right);
+}
+
+function countLeaves(node){
+ if(!node)return 0;
+ if(!node.left&&!node.right)return 1;
+ return countLeaves(node.left)+countLeaves(node.right);
+}
+
+function getInput(){
+ let value=document.getElementById('value').value;
+
+ if(value.trim()===''||!Number.isFinite(Number(value))){
+  message('Please enter a valid number.');
+  return null;
+ }
+
+ return Number(value);
+}
+
+function message(text){
+ document.getElementById('message').textContent=text;
+}
+
+function insert(){
+ let value=getInput();
+ if(value===null)return;
+
+ if(findValue(treeRoot,value)){
+  message('Duplicate values are not inserted in this BST.');
+  return;
+ }
+
+ treeRoot=insertValue(treeRoot,value);
+ foundValue=null;
+
+ message(value+' inserted successfully.');
+ document.getElementById('value').value='';
+ document.getElementById('output').textContent='Node '+value+' added to the tree.';
+ render();
+}
+
+function search(){
+ let value=getInput();
+ if(value===null)return;
+
+ let found=findValue(treeRoot,value);
+ foundValue=found?value:null;
+
+ message(found?'Node '+value+' found!':'Node '+value+' not found.');
+ document.getElementById('output').textContent=
+ found?'Search result: '+value+' exists in the BST.':'Search result: value not found.';
+
+ render();
+}
+
+function removeNode(){
+ let value=getInput();
+ if(value===null)return;
+
+ if(!findValue(treeRoot,value)){
+  message('Node does not exist.');
+  return;
+ }
+
+ treeRoot=deleteValue(treeRoot,value);
+ foundValue=null;
+
+ message(value+' deleted successfully.');
+ document.getElementById('value').value='';
+ document.getElementById('output').textContent='Node '+value+' removed from the BST.';
+ render();
+}
+
+function resetTree(){
+ treeRoot=null;
+ foundValue=null;
+
+ document.getElementById('value').value='';
+ document.getElementById('output').textContent='Tree cleared.';
+ message('Binary search tree reset.');
+ render();
+}
+
+function traversal(node,type,result){
+ if(!node)return;
+
+ if(type==='preorder')result.push(node.value);
+
+ traversal(node.left,type,result);
+
+ if(type==='inorder')result.push(node.value);
+
+ traversal(node.right,type,result);
+
+ if(type==='postorder')result.push(node.value);
+}
+
+function traverse(type){
+ let result=[];
+ traversal(treeRoot,type,result);
+
+ document.getElementById('output').textContent=
+ result.length?result.join(' → '):'Tree is empty.';
+
+ message(type.toUpperCase()+' traversal completed.');
+ foundValue=null;
+ render();
+}
+
+function render(){
+ let area=document.getElementById('tree');
+
+ let count=countNodes(treeRoot);
+
+ document.getElementById('count').textContent=count;
+ document.getElementById('height').textContent=count?height(treeRoot):0;
+ document.getElementById('leaves').textContent=countLeaves(treeRoot);
+ document.getElementById('root').textContent=treeRoot?treeRoot.value:'NULL';
+
+ if(!treeRoot){
+  area.innerHTML='<p style="color:#858b7e;font-size:13px">Insert values to build your tree.</p>';
+  return;
+ }
+
+ let width=Math.max(400,Math.min(650,Math.pow(2,Math.min(height(treeRoot),5))*85));
+ let svg='<svg viewBox="0 0 '+width+' 320" xmlns="http://www.w3.org/2000/svg">';
+
+ function draw(node,x,y,offset){
+  if(!node)return;
+
+  let childY=y+75;
+  let childOffset=offset/2;
+
+  if(node.left){
+   svg+='<line class="edge" x1="'+x+'" y1="'+y+'" x2="'+(x-childOffset)+'" y2="'+childY+'"/>';
+   draw(node.left,x-childOffset,childY,childOffset);
+  }
+
+  if(node.right){
+   svg+='<line class="edge" x1="'+x+'" y1="'+y+'" x2="'+(x+childOffset)+'" y2="'+childY+'"/>';
+   draw(node.right,x+childOffset,childY,childOffset);
+  }
+
+  let cls='tree-node';
+  if(node.value===foundValue)cls+=' found';
+
+  svg+='<g class="'+cls+'">';
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="21"/>';
+  svg+='<text x="'+x+'" y="'+y+'">'+node.value+'</text>';
+  svg+='</g>';
+ }
+
+ draw(treeRoot,width/2,35,width/4);
+ svg+='</svg>';
+
+ area.innerHTML=svg;
+}
+
+render();
+</script>
+
+</body>
+</html>

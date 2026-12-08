@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLL Studio | Linked List Visualizer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --blue: #2457e6;
+    --navy: #172746;
+    --coral: #f07861;
+    --paper: #f7f8fc;
+    --white: #ffffff;
+    --muted: #8993a6;
+    --border: #e4e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--paper);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+}
+
+nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.hero {
+    padding: 55px 8%;
+    background: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero:after {
+    content: "SLL";
+    position: absolute;
+    right: 6%;
+    top: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(100px, 19vw, 210px);
+    font-weight: 800;
+    color: #2457e607;
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: var(--coral);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(40px, 7vw, 68px);
+    line-height: 1.08;
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    max-width: 520px;
+    margin-top: 17px;
+    color: #77839a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.stat {
+    background: white;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.stat label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.stat strong {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    margin-top: 8px;
+    color: var(--blue);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.section-label {
+    color: var(--coral);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 12px 0 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce2ed;
+    border-radius: 7px;
+    background: #f8f9fc;
+    color: var(--navy);
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: var(--blue);
+}
+
+.btn {
+    padding: 12px 13px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+}
+
+.coral {
+    background: var(--coral);
+    color: white;
+}
+
+.light {
+    background: #edf1fa;
+    color: var(--navy);
+}
+
+.danger {
+    background: #ffe9e5;
+    color: #d15a45;
+}
+
+.operation-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.operation-buttons button {
+    min-height: 42px;
+}
+
+.full {
+    grid-column: span 2;
+}
+
+.status {
+    background: #eef3ff;
+    color: #2457a8;
+    border-left: 4px solid var(--blue);
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.7;
+    border-radius: 4px;
+    margin-top: 18px;
+    min-height: 48px;
+}
+
+.visual-card {
+    min-height: 350px;
+    background: #f0f3fa;
+    border: 1px solid #e0e5f0;
+    border-radius: 11px;
+    padding: 24px;
+    overflow: hidden;
+}
+
+.visual-card h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+}
+
+.visual-card .subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.list-area {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    overflow-x: auto;
+    min-height: 190px;
+    padding: 25px 5px;
+    scrollbar-width: thin;
+}
+
+.node {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 2px solid var(--blue);
+    border-radius: 8px;
+    overflow: hidden;
+    animation: appear .3s ease;
+    box-shadow: 0 5px 15px #1727460c;
+}
+
+.node-value {
+    min-width: 60px;
+    height: 52px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.node-next {
+    width: 29px;
+    height: 52px;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 17px;
+}
+
+.node.highlight {
+    border-color: var(--coral);
+    box-shadow: 0 0 0 4px #f0786130;
+}
+
+.node.highlight .node-next {
+    background: var(--coral);
+}
+
+.arrow {
+    color: var(--coral);
+    font-size: 22px;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+.null {
+    padding: 12px;
+    background: #172746;
+    color: white;
+    border-radius: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.head-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--blue);
+    margin-bottom: -15px;
+    white-space: nowrap;
+}
+
+.empty {
+    color: #a1a9b9;
+    font-size: 13px;
+    margin: auto;
+    text-align: center;
+    width: 100%;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    font-size: 11px;
+    color: #77839a;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    background: var(--blue);
+}
+
+.dot.c {
+    background: var(--coral);
+}
+
+.history {
+    max-height: 210px;
+    overflow-y: auto;
+}
+
+.history div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 3px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.history span {
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+}
+
+.concept {
+    margin-top: 20px;
+    background: #172746;
+    color: white;
+    padding: 30px;
+    border-radius: 11px;
+}
+
+.concept h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.concept > p {
+    color: #b5c2d8;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 750px;
+}
+
+.concept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.concept-item {
+    padding: 16px;
+    background: #ffffff0c;
+    border: 1px solid #ffffff20;
+    border-radius: 7px;
+}
+
+.concept-item h3 {
+    color: #f07861;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.concept-item p {
+    color: #b5c2d8;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 28px;
+    margin-top: 35px;
+    text-align: center;
+    color: #8993a6;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .stats {
+        gap: 7px;
+    }
+
+    .stat {
+        padding: 13px;
+    }
+
+    .stat strong {
+        font-size: 22px;
+    }
+
+    .stat label {
+        font-size: 8px;
+    }
+
+    .concept-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 42px 6%;
+    }
+
+    .card {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">SLL<span>.</span>STUDIO</div>
+    <div class="nav-right">DSA PROJECT / 03</div>
+</nav>
+
+<section class="hero">
+
+    <div class="eyebrow">DATA STRUCTURES / LINEAR LISTS</div>
+
+    <h1>One node.<br><span>One connection.</span></h1>
+
+    <p>
+        Explore the Singly Linked List — a dynamic data structure
+        where every node stores data and a pointer to the next node.
+        Build, modify and visualize your own linked list.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <section class="stats">
+
+        <div class="stat">
+            <label>TOTAL NODES</label>
+            <strong id="count">00</strong>
+        </div>
+
+        <div class="stat">
+            <label>HEAD VALUE</label>
+            <strong id="headStat">NULL</strong>
+        </div>
+
+        <div class="stat">
+            <label>TAIL VALUE</label>
+            <strong id="tailStat">NULL</strong>
+        </div>
+
+    </section>
+
+    <section class="layout">
+
+        <div class="card">
+
+            <div class="section-label">01 / MANAGE NODES</div>
+
+            <h2>Operations</h2>
+
+            <label for="value">Node value</label>
+
+            <input id="value" type="text"
+            maxlength="10" placeholder="Enter data...">
+
+            <label for="position">Position (1-based)</label>
+
+            <input id="position" type="number"
+            min="1" placeholder="Enter position...">
+
+            <div class="operation-buttons">
+
+                <button class="btn primary"
+                onclick="insertBeginning()">
+                    + Insert Begin
+                </button>
+
+                <button class="btn primary"
+                onclick="insertEnd()">
+                    + Insert End
+                </button>
+
+                <button class="btn coral"
+                onclick="insertPosition()">
+                    Insert at Position
+                </button>
+
+                <button class="btn coral"
+                onclick="deletePosition()">
+                    Delete at Position
+                </button>
+
+                <button class="btn light"
+                onclick="deleteBeginning()">
+                    Delete Begin
+                </button>
+
+                <button class="btn light"
+                onclick="deleteEnd()">
+                    Delete End
+                </button>
+
+                <button class="btn light full"
+                onclick="searchNode()">
+                    Search Node
+                </button>
+
+                <button class="btn danger full"
+                onclick="resetList()">
+                    Reset Linked List
+                </button>
+
+            </div>
+
+            <div class="status" id="status">
+                Welcome! Insert your first node.
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="visual-card">
+
+                <div class="section-label">02 / LIVE STRUCTURE</div>
+
+                <h2>Linked List Visualization</h2>
+
+                <p class="subtitle">
+                    Each node contains DATA and NEXT pointer.
+                </p>
+
+                <div class="list-area" id="listArea">
+                    <div class="empty">Your linked list is empty.</div>
+                </div>
+
+                <div class="legend">
+                    <span><i class="dot"></i> DATA</span>
+                    <span><i class="dot c"></i> NEXT POINTER</span>
+                </div>
+
+            </div>
+
+            <div class="card" style="margin-top:20px">
+
+                <div class="section-label">03 / ACTIVITY LOG</div>
+
+                <h2>Operation History</h2>
+
+                <div class="history" id="history">
+                    <p style="color:#8993a6;font-size:12px">
+                        No operations performed yet.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="concept">
+
+        <div class="section-label" style="color:#f07861">
+            04 / UNDERSTANDING THE CONCEPT
+        </div>
+
+        <h2>What is a Singly Linked List?</h2>
+
+        <p>
+            A Singly Linked List is a linear data structure
+            consisting of nodes. Each node has two parts:
+            a data field that stores information and a next
+            pointer that stores the address of the next node.
+            The last node points to NULL.
+        </p>
+
+        <div class="concept-grid">
+
+            <div class="concept-item">
+                <h3>01 — HEAD</h3>
+                <p>Points to the first node of the linked list.</p>
+            </div>
+
+            <div class="concept-item">
+                <h3>02 — NODE</h3>
+                <p>Stores data and the address of the next node.</p>
+            </div>
+
+            <div class="concept-item">
+                <h3>03 — NULL</h3>
+                <p>Indicates the end of the linked list.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    SLL.STUDIO &nbsp; | &nbsp; DATA STRUCTURES AND ALGORITHMS
+    <br><br>
+    BUILD IT. CONNECT IT. UNDERSTAND IT.
+</footer>
+
+<script>
+
+let list = [];
+let historyCount = 0;
+
+function message(text) {
+    document.getElementById("status").textContent = text;
+}
+
+function log(action, detail) {
+
+    let area = document.getElementById("history");
+
+    if(historyCount === 0) {
+        area.innerHTML = "";
+    }
+
+    historyCount++;
+
+    let row = document.createElement("div");
+
+    let description = document.createElement("b");
+    description.textContent = action + ": " + detail;
+
+    let number = document.createElement("span");
+    number.textContent = "#" + historyCount;
+
+    row.appendChild(description);
+    row.appendChild(number);
+
+    area.prepend(row);
+}
+
+function render(highlight = -1) {
+
+    let area = document.getElementById("listArea");
+
+    area.innerHTML = "";
+
+    document.getElementById("count").textContent =
+        String(list.length).padStart(2,"0");
+
+    document.getElementById("headStat").textContent =
+        list.length ? list[0] : "NULL";
+
+    document.getElementById("tailStat").textContent =
+        list.length ? list[list.length-1] : "NULL";
+
+    if(list.length === 0) {
+
+        let empty = document.createElement("div");
+
+        empty.className = "empty";
+        empty.textContent = "Your linked list is empty.";
+
+        area.appendChild(empty);
+
+        return;
+    }
+
+    list.forEach(function(value,index) {
+
+        if(index === 0) {
+
+            let label = document.createElement("div");
+
+            label.className = "head-label";
+            label.textContent = "HEAD";
+
+            area.appendChild(label);
+
+        }
+
+        let node = document.createElement("div");
+
+        node.className = "node";
+
+        if(index === highlight) {
+            node.classList.add("highlight");
+        }
+
+        let data = document.createElement("div");
+
+        data.className = "node-value";
+        data.textContent = value;
+
+        let pointer = document.createElement("div");
+
+        pointer.className = "node-next";
+        pointer.textContent = "→";
+
+        node.appendChild(data);
+        node.appendChild(pointer);
+
+        area.appendChild(node);
+
+        let arrow = document.createElement("span");
+
+        arrow.className = "arrow";
+        arrow.textContent = "➜";
+
+        area.appendChild(arrow);
+
+    });
+
+    let nullBox = document.createElement("div");
+
+    nullBox.className = "null";
+    nullBox.textContent = "NULL";
+
+    area.appendChild(nullBox);
+}
+
+function getValue() {
+
+    let value = document.getElementById("value").value.trim();
+
+    if(value === "") {
+        message("Please enter a valid node value.");
+        return null;
+    }
+
+    return value;
+}
+
+function getPosition() {
+
+    let position = Number(
+        document.getElementById("position").value
+    );
+
+    if(!Number.isInteger(position) || position < 1) {
+        message("Enter a valid position starting from 1.");
+        return null;
+    }
+
+    return position;
+}
+
+function insertBeginning() {
+
+    let value = getValue();
+
+    if(value === null) return;
+
+    list.unshift(value);
+
+    render(0);
+
+    message(value + " inserted at the beginning.");
+
+    log("INSERT BEGIN",value);
+
+    document.getElementById("value").value = "";
+}
+
+function insertEnd() {
+
+    let value = getValue();
+
+    if(value === null) return;
+
+    list.push(value);
+
+    render(list.length-1);
+
+    message(value + " inserted at the end.");
+
+    log("INSERT END",value);
+
+    document.getElementById("value").value = "";
+}
+
+function insertPosition() {
+
+    let value = getValue();
+
+    if(value === null) return;
+
+    let position = getPosition();
+
+    if(position === null) return;
+
+    if(position > list.length + 1) {
+
+        message("Invalid position! Maximum insertion position is " +
+        (list.length+1) + ".");
+
+        return;
+    }
+
+    list.splice(position-1,0,value);
+
+    render(position-1);
+
+    message(value + " inserted at position " + position + ".");
+
+    log("INSERT POSITION",value + " at " + position);
+
+    document.getElementById("value").value = "";
+}
+
+function deleteBeginning() {
+
+    if(list.length === 0) {
+
+        message("List is empty. Nothing to delete.");
+
+        return;
+    }
+
+    let removed = list.shift();
+
+    render();
+
+    message(removed + " deleted from the beginning.");
+
+    log("DELETE BEGIN",removed);
+}
+
+function deleteEnd() {
+
+    if(list.length === 0) {
+
+        message("List is empty. Nothing to delete.");
+
+        return;
+    }
+
+    let removed = list.pop();
+
+    render();
+
+    message(removed + " deleted from the end.");
+
+    log("DELETE END",removed);
+}
+
+function deletePosition() {
+
+    let position = getPosition();
+
+    if(position === null) return;
+
+    if(position > list.length) {
+
+        message("Invalid position! Node does not exist.");
+
+        return;
+    }
+
+    let removed = list.splice(position-1,1)[0];
+
+    render();
+
+    message(removed + " deleted from position " + position + ".");
+
+    log("DELETE POSITION",removed + " at " + position);
+}
+
+function searchNode() {
+
+    let value = getValue();
+
+    if(value === null) return;
+
+    let position = list.indexOf(value);
+
+    if(position === -1) {
+
+        message(value + " was not found in the linked list.");
+
+        log("SEARCH",value + " not found");
+
+    } else {
+
+        render(position);
+
+        message(value + " found at position " + (position+1) + ".");
+
+        log("SEARCH",value + " found at " + (position+1));
+
+    }
+
+}
+
+function resetList() {
+
+    list = [];
+
+    render();
+
+    message("Linked list successfully reset.");
+
+    log("RESET","List cleared");
+
+    document.getElementById("value").value = "";
+    document.getElementById("position").value = "";
+}
+
+render();
+
+</script>
+
+</body>
+</html>

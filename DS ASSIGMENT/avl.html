@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TreeLab | AVL Visualizer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Manrope', Arial, sans-serif;
+    background: #080b16;
+    color: #eef3ff;
+}
+
+header {
+    padding: 25px 6%;
+    background: #101629;
+    border-bottom: 1px solid #293452;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #a88aff;
+}
+
+.logo span {
+    color: #54e5e1;
+}
+
+.tag {
+    color: #54e5e1;
+    border: 1px solid #54e5e1;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 11px;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.hero {
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 10px 0;
+    background: linear-gradient(90deg, #ffffff, #a78bfa, #54e5e1);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #91a0bd;
+    line-height: 1.7;
+}
+
+.eyebrow {
+    color: #54e5e1;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: #141d34;
+    border: 1px solid #293452;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.stat p {
+    color: #91a0bd;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat h2 {
+    font-family: 'DM Mono', monospace;
+    color: #a88aff;
+    font-size: 27px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.7fr 0.8fr;
+    gap: 20px;
+}
+
+.card {
+    background: #101629;
+    border: 1px solid #293452;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 30px #0003;
+}
+
+.card h2 {
+    font-size: 16px;
+    margin-top: 0;
+}
+
+.subtitle {
+    color: #91a0bd;
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input {
+    flex: 1;
+    min-width: 130px;
+    background: #080e1d;
+    border: 1px solid #344260;
+    border-radius: 9px;
+    padding: 13px;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #a88aff;
+}
+
+button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+.insert {
+    background: #8064ed;
+    color: white;
+}
+
+.delete {
+    background: #54223e;
+    color: #ff9fba;
+}
+
+.search {
+    background: #12383c;
+    color: #70e9dc;
+}
+
+.secondary {
+    background: #263453;
+    color: white;
+}
+
+#message {
+    color: #91a0bd;
+    font-size: 12px;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+.tree-container {
+    background: #080e1d;
+    border: 1px solid #293452;
+    border-radius: 12px;
+    overflow: auto;
+}
+
+svg {
+    width: 100%;
+    display: block;
+    min-height: 300px;
+}
+
+.edge {
+    stroke: #65749c;
+    stroke-width: 2;
+}
+
+.node-circle {
+    fill: #192747;
+    stroke: #a88aff;
+    stroke-width: 2.5;
+}
+
+.node-text {
+    fill: white;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.balance-text {
+    fill: #54e5e1;
+    font-size: 10px;
+    text-anchor: middle;
+}
+
+.node-group {
+    animation: appear 0.35s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.traversal {
+    background: #080e1d;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #293452;
+    margin-bottom: 10px;
+}
+
+.traversal h4 {
+    color: #54e5e1;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin: 0 0 10px;
+}
+
+.traversal p {
+    font-family: 'DM Mono', monospace;
+    color: #c5b6ff;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.rotation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.rotation {
+    padding: 15px;
+    background: #080e1d;
+    border: 1px solid #293452;
+    border-radius: 10px;
+}
+
+.rotation h3 {
+    color: #54e5e1;
+    margin: 0 0 8px;
+}
+
+.rotation p {
+    font-size: 11px;
+    color: #91a0bd;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.info {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #aebbd2;
+}
+
+.complexity {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #293452;
+    padding: 12px 0;
+    color: #aebbd2;
+    font-size: 12px;
+}
+
+.complexity span:last-child {
+    color: #54e5e1;
+    font-family: 'DM Mono', monospace;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #71809c;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-top: 1px solid #293452;
+}
+
+@media(max-width:850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:500px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    .tag {
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TREE<span>LAB</span></div>
+    <div class="tag">DSA MINI PROJECT</div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="eyebrow">INTERACTIVE LEARNING EXPERIENCE</div>
+    <h1>AVL Tree Visualizer</h1>
+    <p>
+        Explore the power of self-balancing Binary Search Trees.
+        Insert, delete and search nodes while watching the tree
+        automatically maintain its balance.
+    </p>
+</section>
+
+<!-- STATISTICS -->
+
+<section class="stats">
+
+    <div class="stat">
+        <p>Total Nodes</p>
+        <h2 id="count">00</h2>
+    </div>
+
+    <div class="stat">
+        <p>Tree Height</p>
+        <h2 id="height">00</h2>
+    </div>
+
+    <div class="stat">
+        <p>Root Node</p>
+        <h2 id="root">—</h2>
+    </div>
+
+    <div class="stat">
+        <p>Tree Status</p>
+        <h2 id="status" style="font-size:18px">
+            EMPTY
+        </h2>
+    </div>
+
+</section>
+
+<div class="layout">
+
+<div>
+
+<!-- OPERATIONS -->
+
+<section class="card">
+
+    <h2>01 / Operations Console</h2>
+
+    <p class="subtitle">
+        Enter an integer to perform an AVL tree operation.
+    </p>
+
+    <div class="controls">
+
+        <input type="number"
+               id="value"
+               placeholder="Enter a number">
+
+        <button class="insert"
+                onclick="insertValue()">
+            + INSERT
+        </button>
+
+        <button class="delete"
+                onclick="deleteValue()">
+            - DELETE
+        </button>
+
+        <button class="search"
+                onclick="searchValue()">
+            SEARCH
+        </button>
+
+    </div>
+
+    <div class="controls" style="margin-top:12px">
+
+        <button class="secondary"
+                onclick="loadExample()">
+            LOAD DEMO
+        </button>
+
+        <button class="secondary"
+                onclick="resetTree()">
+            RESET TREE
+        </button>
+
+    </div>
+
+    <p id="message">
+        Ready! Try inserting 30, 20, 10.
+    </p>
+
+</section>
+
+<!-- TREE -->
+
+<section class="card">
+
+    <h2>02 / Live Tree Visualization</h2>
+
+    <p class="subtitle">
+        Watch your AVL tree balance automatically.
+        BF represents the balance factor.
+    </p>
+
+    <div class="tree-container">
+        <svg id="tree" viewBox="0 0 1000 410"
+             aria-label="AVL Tree Visualization">
+        </svg>
+    </div>
+
+</section>
+
+<!-- TRAVERSALS -->
+
+<section class="card">
+
+    <h2>03 / Tree Traversals</h2>
+
+    <p class="subtitle">
+        Traversal results update automatically.
+    </p>
+
+    <div class="traversal">
+        <h4>INORDER</h4>
+        <p id="inorder">—</p>
+    </div>
+
+    <div class="traversal">
+        <h4>PREORDER</h4>
+        <p id="preorder">—</p>
+    </div>
+
+    <div class="traversal">
+        <h4>POSTORDER</h4>
+        <p id="postorder">—</p>
+    </div>
+
+</section>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div>
+
+<section class="card">
+
+    <h2>04 / Rotation Guide</h2>
+
+    <p class="subtitle">
+        Four types of AVL tree rotations.
+    </p>
+
+    <div class="rotation-grid">
+
+        <div class="rotation">
+            <h3>LL ↗</h3>
+            <p>Left-Left case.
+            Fixed using Right Rotation.</p>
+        </div>
+
+        <div class="rotation">
+            <h3>RR ↘</h3>
+            <p>Right-Right case.
+            Fixed using Left Rotation.</p>
+        </div>
+
+        <div class="rotation">
+            <h3>LR ↔</h3>
+            <p>Left-Right case.
+            Left rotation followed by right rotation.</p>
+        </div>
+
+        <div class="rotation">
+            <h3>RL ↔</h3>
+            <p>Right-Left case.
+            Right rotation followed by left rotation.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="card">
+
+    <h2>05 / About AVL Trees</h2>
+
+    <p class="info">
+        An AVL Tree is a self-balancing Binary Search Tree.
+
+        <br><br>
+
+        Every node must maintain a balance factor of
+        -1, 0 or +1.
+
+        <br><br>
+
+        <b style="color:#54e5e1">
+        Balance Factor =
+        Height of Left Subtree -
+        Height of Right Subtree
+        </b>
+    </p>
+
+</section>
+
+<section class="card">
+
+    <h2>06 / Time Complexity</h2>
+
+    <div class="complexity">
+        <span>Insertion</span>
+        <span>O(log n)</span>
+    </div>
+
+    <div class="complexity">
+        <span>Deletion</span>
+        <span>O(log n)</span>
+    </div>
+
+    <div class="complexity">
+        <span>Searching</span>
+        <span>O(log n)</span>
+    </div>
+
+    <div class="complexity">
+        <span>Traversal</span>
+        <span>O(n)</span>
+    </div>
+
+</section>
+
+</div>
+</div>
+</main>
+
+<footer>
+    TREE LAB | DATA STRUCTURES AND ALGORITHMS
+    <br><br>
+    AVL TREE VISUALIZATION PROJECT
+</footer>
+
+<script>
+
+// AVL TREE NODE
+
+class Node {
+    constructor(key) {
+        this.key = key;
+        this.left = null;
+        this.right = null;
+        this.height = 1;
+    }
+}
+
+let root = null;
+
+// HEIGHT
+
+function getHeight(node) {
+    return node ? node.height : 0;
+}
+
+// BALANCE FACTOR
+
+function getBalance(node) {
+    return node
+        ? getHeight(node.left) - getHeight(node.right)
+        : 0;
+}
+
+// UPDATE HEIGHT
+
+function updateHeight(node) {
+    node.height = 1 + Math.max(
+        getHeight(node.left),
+        getHeight(node.right)
+    );
+}
+
+// RIGHT ROTATION
+
+function rightRotate(y) {
+    let x = y.left;
+    let T2 = x.right;
+
+    x.right = y;
+    y.left = T2;
+
+    updateHeight(y);
+    updateHeight(x);
+
+    return x;
+}
+
+// LEFT ROTATION
+
+function leftRotate(x) {
+    let y = x.right;
+    let T2 = y.left;
+
+    y.left = x;
+    x.right = T2;
+
+    updateHeight(x);
+    updateHeight(y);
+
+    return y;
+}
+
+// INSERTION
+
+function insert(node, key) {
+
+    if (node === null)
+        return new Node(key);
+
+    if (key < node.key)
+        node.left = insert(node.left, key);
+
+    else if (key > node.key)
+        node.right = insert(node.right, key);
+
+    else
+        return node;
+
+    updateHeight(node);
+
+    let balance = getBalance(node);
+
+    // LL CASE
+
+    if (balance > 1 && key < node.left.key)
+        return rightRotate(node);
+
+    // RR CASE
+
+    if (balance < -1 && key > node.right.key)
+        return leftRotate(node);
+
+    // LR CASE
+
+    if (balance > 1 && key > node.left.key) {
+
+        node.left = leftRotate(node.left);
+
+        return rightRotate(node);
+    }
+
+    // RL CASE
+
+    if (balance < -1 && key < node.right.key) {
+
+        node.right = rightRotate(node.right);
+
+        return leftRotate(node);
+    }
+
+    return node;
+}
+
+// MINIMUM NODE
+
+function minValueNode(node) {
+    let current = node;
+
+    while (current.left !== null)
+        current = current.left;
+
+    return current;
+}
+
+// DELETION
+
+function deleteNode(node, key) {
+
+    if (node === null)
+        return node;
+
+    if (key < node.key)
+        node.left = deleteNode(node.left, key);
+
+    else if (key > node.key)
+        node.right = deleteNode(node.right, key);
+
+    else {
+
+        if (node.left === null ||
+            node.right === null) {
+
+            node = node.left || node.right;
+
+        } else {
+
+            let temp = minValueNode(node.right);
+
+            node.key = temp.key;
+
+            node.right =
+                deleteNode(node.right, temp.key);
+        }
+    }
+
+    if (node === null)
+        return node;
+
+    updateHeight(node);
+
+    let balance = getBalance(node);
+
+    // LL
+
+    if (balance > 1 && getBalance(node.left) >= 0)
+        return rightRotate(node);
+
+    // LR
+
+    if (balance > 1 && getBalance(node.left) < 0) {
+
+        node.left = leftRotate(node.left);
+
+        return rightRotate(node);
+    }
+
+    // RR
+
+    if (balance < -1 &&
+        getBalance(node.right) <= 0)
+        return leftRotate(node);
+
+    // RL
+
+    if (balance < -1 &&
+        getBalance(node.right) > 0) {
+
+        node.right = rightRotate(node.right);
+
+        return leftRotate(node);
+    }
+
+    return node;
+}
+
+// SEARCH
+
+function search(node, key) {
+
+    if (node === null)
+        return false;
+
+    if (key === node.key)
+        return true;
+
+    if (key < node.key)
+        return search(node.left, key);
+
+    return search(node.right, key);
+}
+
+// INPUT VALIDATION
+
+function getInput() {
+
+    let value = document.getElementById("value").value;
+
+    if (value.trim() === "" ||
+        !Number.isSafeInteger(Number(value))) {
+
+        showMessage("Please enter a valid integer.", "error");
+        return null;
+    }
+
+    return Number(value);
+}
+
+// INSERT BUTTON
+
+function insertValue() {
+
+    let value = getInput();
+
+    if (value === null)
+        return;
+
+    if (search(root, value)) {
+        showMessage("Duplicate value! Node already exists.", "error");
+        return;
+    }
+
+    root = insert(root, value);
+
+    showMessage("Node " + value + " inserted successfully!", "success");
+
+    renderTree();
+}
+
+// DELETE BUTTON
+
+function deleteValue() {
+
+    let value = getInput();
+
+    if (value === null)
+        return;
+
+    if (!search(root, value)) {
+        showMessage("Node not found!", "error");
+        return;
+    }
+
+    root = deleteNode(root, value);
+
+    showMessage("Node " + value + " deleted successfully!", "success");
+
+    renderTree();
+}
+
+// SEARCH BUTTON
+
+function searchValue() {
+
+    let value = getInput();
+
+    if (value === null)
+        return;
+
+    if (search(root, value))
+        showMessage("Node " + value + " found!", "success");
+
+    else
+        showMessage("Node " + value + " not found!", "error");
+}
+
+// RESET
+
+function resetTree() {
+
+    root = null;
+
+    showMessage("AVL Tree has been reset.", "success");
+
+    renderTree();
+}
+
+// DEMO
+
+function loadExample() {
+
+    root = null;
+
+    let values = [30, 20, 10, 25, 28, 40, 50, 22];
+
+    values.forEach(value => {
+        root = insert(root, value);
+    });
+
+    showMessage("Demo AVL Tree loaded successfully!", "success");
+
+    renderTree();
+}
+
+// MESSAGE
+
+function showMessage(message, type) {
+
+    let element = document.getElementById("message");
+
+    element.innerText = message;
+
+    element.style.color =
+        type === "success" ? "#58e0a4" :
+        type === "error" ? "#ff7185" :
+        "#91a0bd";
+}
+
+// COUNT NODES
+
+function countNodes(node) {
+
+    if (!node)
+        return 0;
+
+    return 1 +
+        countNodes(node.left) +
+        countNodes(node.right);
+}
+
+// TRAVERSALS
+
+function inorder(node, arr) {
+
+    if (!node) return;
+
+    inorder(node.left, arr);
+    arr.push(node.key);
+    inorder(node.right, arr);
+}
+
+function preorder(node, arr) {
+
+    if (!node) return;
+
+    arr.push(node.key);
+    preorder(node.left, arr);
+    preorder(node.right, arr);
+}
+
+function postorder(node, arr) {
+
+    if (!node) return;
+
+    postorder(node.left, arr);
+    postorder(node.right, arr);
+    arr.push(node.key);
+}
+
+// TREE VISUALIZATION
+
+function renderTree() {
+
+    const svg = document.getElementById("tree");
+
+    svg.innerHTML = "";
+
+    if (!root) {
+
+        svg.setAttribute("viewBox", "0 0 1000 410");
+        svg.style.height = "410px";
+
+        let text = document.createElementNS(
+            "http://www.w3.org/2000/svg", "text"
+        );
+
+        text.setAttribute("x", 500);
+        text.setAttribute("y", 205);
+        text.setAttribute("text-anchor", "middle");
+        text.setAttribute("fill", "#91a0bd");
+        text.setAttribute("font-size", 18);
+
+        text.textContent = "Your AVL Tree will appear here";
+
+        svg.appendChild(text);
+
+    } else {
+
+        let nodes = [];
+        let positions = new Map();
+
+        // Assign horizontal positions using inorder order.
+
+        function assignPositions(node, depth = 0) {
+
+            if (!node) return;
+
+            assignPositions(node.left, depth + 1);
+
+            nodes.push({
+                node: node,
+                depth: depth
+            });
+
+            assignPositions(node.right, depth + 1);
+        }
+
+        assignPositions(root);
+
+        let treeHeight = Math.max(
+            410,
+            100 + (getHeight(root) + 1) * 85
+        );
+
+        svg.setAttribute(
+            "viewBox", "0 0 1000 " + treeHeight
+        );
+
+        svg.style.height = treeHeight + "px";
+
+        let spacing = 900 / (nodes.length + 1);
+
+        nodes.forEach((item, index) => {
+
+            positions.set(item.node, {
+                x: 50 + spacing * (index + 1),
+                y: 50 + item.depth * 85
+            });
+
+        });
+
+        function drawEdges(node) {
+
+            if (!node) return;
+
+            let p = positions.get(node);
+
+            [node.left, node.right].forEach(child => {
+
+                if (!child) return;
+
+                let cp = positions.get(child);
+
+                let line = document.createElementNS(
+                    "http://www.w3.org/2000/svg", "line"
+                );
+
+                line.setAttribute("x1", p.x);
+                line.setAttribute("y1", p.y);
+                line.setAttribute("x2", cp.x);
+                line.setAttribute("y2", cp.y);
+
+                line.setAttribute("class", "edge");
+
+                svg.appendChild(line);
+            });
+
+            drawEdges(node.left);
+            drawEdges(node.right);
+        }
+
+        function drawNodes(node) {
+
+            if (!node) return;
+
+            let p = positions.get(node);
+
+            let group = document.createElementNS(
+                "http://www.w3.org/2000/svg", "g"
+            );
+
+            group.setAttribute("class", "node-group");
+
+            let circle = document.createElementNS(
+                "http://www.w3.org/2000/svg", "circle"
+            );
+
+            circle.setAttribute("cx", p.x);
+            circle.setAttribute("cy", p.y);
+            circle.setAttribute("r", 22);
+            circle.setAttribute("class", "node-circle");
+
+            let valueText = document.createElementNS(
+                "http://www.w3.org/2000/svg", "text"
+            );
+
+            valueText.setAttribute("x", p.x);
+            valueText.setAttribute("y", p.y + 1);
+            valueText.setAttribute("class", "node-text");
+            valueText.textContent = node.key;
+
+            let bfText = document.createElementNS(
+                "http://www.w3.org/2000/svg", "text"
+            );
+
+            bfText.setAttribute("x", p.x);
+            bfText.setAttribute("y", p.y + 35);
+            bfText.setAttribute("class", "balance-text");
+
+            bfText.textContent = "BF: " + getBalance(node);
+
+            group.appendChild(circle);
+            group.appendChild(valueText);
+            group.appendChild(bfText);
+
+            svg.appendChild(group);
+
+            drawNodes(node.left);
+            drawNodes(node.right);
+        }
+
+        drawEdges(root);
+        drawNodes(root);
+    }
+
+    updateDetails();
+}
+
+// UPDATE DASHBOARD
+
+function updateDetails() {
+
+    document.getElementById("count").innerText =
+        String(countNodes(root)).padStart(2, "0");
+
+    document.getElementById("height").innerText =
+        String(getHeight(root)).padStart(2, "0");
+
+    document.getElementById("root").innerText =
+        root ? root.key : "—";
+
+    document.getElementById("status").innerText =
+        root ? "BALANCED" : "EMPTY";
+
+    let a = [];
+    let b = [];
+    let c = [];
+
+    inorder(root, a);
+    preorder(root, b);
+    postorder(root, c);
+
+    document.getElementById("inorder").innerText =
+        a.length ? a.join(" → ") : "—";
+
+    document.getElementById("preorder").innerText =
+        b.length ? b.join(" → ") : "—";
+
+    document.getElementById("postorder").innerText =
+        c.length ? c.join(" → ") : "—";
+}
+
+// ENTER KEY SUPPORT
+
+document.getElementById("value")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter")
+            insertValue();
+
+    });
+
+// INITIAL DISPLAY
+
+renderTree();
+
+</script>
+
+</body>
+</html>

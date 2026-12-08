@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BST | Binary Search Tree</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=DM+Mono&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --bg:#f5f1eb;
+ --wine:#642e42;
+ --rose:#b66c7c;
+ --lav:#e9dfe9;
+ --text:#382b33;
+ --muted:#898087;
+ --white:#fffdf9;
+ --border:#e5dcd7;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+}
+
+nav{
+ padding:20px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:var(--white);
+ border-bottom:1px solid var(--border);
+}
+
+.brand{
+ font-family:'Space Grotesk';
+ font-size:23px;
+ font-weight:700;
+ letter-spacing:3px;
+ color:var(--wine);
+}
+
+.brand span{color:var(--rose)}
+
+nav small{
+ font-family:'DM Mono';
+ color:var(--muted);
+ font-size:10px;
+}
+
+.hero{
+ background:#642e42;
+ color:white;
+ padding:85px 9%;
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ align-items:center;
+ gap:25px;
+}
+
+.eyebrow{
+ color:#e7b6c2;
+ font-family:'DM Mono';
+ letter-spacing:3px;
+ font-size:11px;
+ margin-bottom:20px;
+}
+
+.hero h1{
+ font-family:'Space Grotesk';
+ font-size:clamp(65px,10vw,115px);
+ line-height:.9;
+ letter-spacing:-6px;
+}
+
+.hero h1 span{color:#d99aa9}
+
+.hero p{
+ color:#e2cfd5;
+ font-size:14px;
+ line-height:1.9;
+ max-width:470px;
+ margin-top:25px;
+}
+
+.hero button{
+ background:#e8bdc8;
+ color:#642e42;
+ padding:14px 22px;
+ border:0;
+ margin-top:25px;
+ font-weight:700;
+ cursor:pointer;
+ border-radius:3px;
+}
+
+.hero-art{
+ display:flex;
+ justify-content:center;
+}
+
+.art-tree{
+ position:relative;
+ width:240px;
+ height:230px;
+}
+
+.art-node{
+ position:absolute;
+ width:45px;
+ height:45px;
+ display:grid;
+ place-items:center;
+ background:#d99aa9;
+ color:#642e42;
+ border-radius:12px;
+ font-weight:800;
+ transform:rotate(45deg);
+}
+
+.art-node b{transform:rotate(-45deg)}
+
+.a1{top:0;left:98px}
+.a2{top:90px;left:25px}
+.a3{top:90px;right:25px}
+.a4{bottom:0;left:0}
+.a5{bottom:0;left:70px}
+.a6{bottom:0;right:70px}
+.a7{bottom:0;right:0}
+
+.art-line{
+ position:absolute;
+ height:2px;
+ background:#bd8797;
+ transform-origin:left;
+}
+
+.al1{top:45px;left:119px;width:100px;transform:rotate(130deg)}
+.al2{top:45px;left:119px;width:100px;transform:rotate(50deg)}
+.al3{top:130px;left:48px;width:75px;transform:rotate(55deg)}
+.al4{top:130px;left:48px;width:75px;transform:rotate(-55deg)}
+.al5{top:130px;left:192px;width:75px;transform:rotate(125deg)}
+.al6{top:130px;left:192px;width:75px;transform:rotate(-125deg)}
+
+.container{
+ max-width:1150px;
+ margin:auto;
+ padding:45px 5%;
+}
+
+.section-label{
+ color:var(--rose);
+ font-family:'DM Mono';
+ font-size:11px;
+ letter-spacing:2px;
+ margin-bottom:12px;
+}
+
+h2{
+ font-family:'Space Grotesk';
+ font-size:29px;
+}
+
+.subtitle{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:8px;
+ line-height:1.8;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:13px;
+ margin-bottom:50px;
+}
+
+.stat{
+ padding:21px;
+ background:var(--white);
+ border:1px solid var(--border);
+ border-radius:8px;
+}
+
+.stat small{
+ color:var(--muted);
+ font-family:'DM Mono';
+ font-size:10px;
+}
+
+.stat strong{
+ display:block;
+ font-family:'Space Grotesk';
+ color:var(--wine);
+ font-size:29px;
+ margin-top:9px;
+}
+
+.workspace{
+ display:grid;
+ grid-template-columns:290px 1fr;
+ gap:17px;
+ margin-top:25px;
+}
+
+.panel{
+ padding:24px;
+ background:var(--white);
+ border:1px solid var(--border);
+ border-radius:8px;
+ min-width:0;
+}
+
+.panel-title{
+ color:var(--rose);
+ font-family:'DM Mono';
+ font-size:10px;
+ letter-spacing:2px;
+ margin-bottom:16px;
+}
+
+input{
+ width:100%;
+ padding:12px;
+ margin:8px 0 16px;
+ border:1px solid var(--border);
+ border-radius:4px;
+ background:#faf7f3;
+ font-family:inherit;
+ outline:none;
+}
+
+input:focus{border-color:var(--rose)}
+
+label{
+ color:var(--muted);
+ font-size:11px;
+}
+
+.buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+
+button{
+ cursor:pointer;
+ font-family:inherit;
+}
+
+.buttons button{
+ padding:12px 5px;
+ border:0;
+ border-radius:4px;
+ font-size:11px;
+ font-weight:700;
+}
+
+.primary{background:var(--wine);color:white}
+.secondary{background:var(--lav);color:var(--wine)}
+.danger{background:#f5e1e2;color:#a04454}
+.wide{grid-column:span 2}
+
+.notice{
+ padding:13px;
+ margin-top:18px;
+ background:#f2eaf0;
+ color:var(--wine);
+ border-left:3px solid var(--rose);
+ font-size:11px;
+ line-height:1.8;
+ min-height:48px;
+}
+
+.visual-head{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
+.pill{
+ padding:7px 11px;
+ background:var(--lav);
+ color:var(--wine);
+ border-radius:20px;
+ font-family:'DM Mono';
+ font-size:10px;
+}
+
+.tree-area{
+ min-height:340px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:auto;
+ padding:15px 0;
+}
+
+svg{
+ min-width:350px;
+ width:100%;
+ max-width:700px;
+ height:330px;
+ overflow:visible;
+}
+
+.edge{stroke:#cdbbc5;stroke-width:2.5}
+
+.tree-node circle{
+ fill:#eadfe9;
+ stroke:#98657c;
+ stroke-width:2;
+}
+
+.tree-node text{
+ fill:#642e42;
+ text-anchor:middle;
+ dominant-baseline:middle;
+ font-family:'DM Mono';
+ font-size:13px;
+ font-weight:bold;
+}
+
+.tree-node.found circle{
+ fill:#d99aa9;
+ stroke:#642e42;
+ stroke-width:4;
+}
+
+.tree-node.found text{fill:#642e42}
+
+.output{
+ padding:15px;
+ background:#f3edf1;
+ border-radius:5px;
+ min-height:48px;
+ font-family:'DM Mono';
+ font-size:12px;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin-top:23px;
+}
+
+.info-card{
+ background:var(--lav);
+ padding:23px;
+ border-radius:7px;
+}
+
+.info-card small{
+ color:var(--rose);
+ font-family:'DM Mono';
+}
+
+.info-card h3{
+ font-family:'Space Grotesk';
+ margin:12px 0;
+ font-size:19px;
+}
+
+.info-card p{
+ color:#756b75;
+ font-size:12px;
+ line-height:1.8;
+}
+
+.table-wrap{
+ overflow-x:auto;
+ margin-top:20px;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ background:var(--white);
+ font-size:12px;
+}
+
+th{
+ padding:15px;
+ text-align:left;
+ background:var(--wine);
+ color:white;
+ font-family:'DM Mono';
+ font-size:10px;
+}
+
+td{
+ padding:15px;
+ border-bottom:1px solid var(--border);
+}
+
+.apps{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+
+.app{
+ padding:20px;
+ background:var(--white);
+ border:1px solid var(--border);
+ border-radius:7px;
+}
+
+.app strong{
+ color:var(--wine);
+ font-size:14px;
+}
+
+.app p{
+ margin-top:8px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.7;
+}
+
+.viva{
+ margin-top:55px;
+ padding:30px;
+ background:var(--wine);
+ color:white;
+ border-radius:8px;
+}
+
+.viva h2{margin-bottom:20px}
+
+details{
+ padding:15px 0;
+ border-bottom:1px solid #ffffff35;
+}
+
+summary{
+ cursor:pointer;
+ font-size:13px;
+ font-weight:600;
+}
+
+details p{
+ margin-top:12px;
+ font-size:12px;
+ line-height:1.8;
+ color:#e7d6dc;
+}
+
+footer{
+ padding:30px;
+ text-align:center;
+ color:var(--muted);
+ font-family:'DM Mono';
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr}
+ .hero-art{display:none}
+ .workspace{grid-template-columns:1fr}
+ .info-grid{grid-template-columns:1fr}
+ .apps{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:550px){
+ .stats{grid-template-columns:1fr 1fr}
+ nav{padding:17px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="brand">BST<span>.</span></div>
+ <small>DATA STRUCTURES / SEARCH TREES</small>
+</nav>
+
+<header class="hero">
+ <div>
+  <div class="eyebrow">01 — SEARCH TREE STRUCTURES</div>
+  <h1>SEARCH<br><span>SMARTER.</span></h1>
+  <p>
+   A Binary Search Tree organizes data through a simple
+   ordering principle. Smaller values move left, larger
+   values move right. Explore how it works through a
+   live interactive visualization.
+  </p>
+  <button onclick="document.getElementById('lab').scrollIntoView({behavior:'smooth'})">
+   OPEN BST PLAYGROUND ↓
+  </button>
+ </div>
+
+ <div class="hero-art">
+  <div class="art-tree">
+   <div class="art-line al1"></div>
+   <div class="art-line al2"></div>
+   <div class="art-line al3"></div>
+   <div class="art-line al4"></div>
+   <div class="art-line al5"></div>
+   <div class="art-line al6"></div>
+   <div class="art-node a1"><b>50</b></div>
+   <div class="art-node a2"><b>30</b></div>
+   <div class="art-node a3"><b>70</b></div>
+   <div class="art-node a4"><b>20</b></div>
+   <div class="art-node a5"><b>40</b></div>
+   <div class="art-node a6"><b>60</b></div>
+   <div class="art-node a7"><b>80</b></div>
+  </div>
+ </div>
+</header>
+
+<main class="container">
+
+ <div class="stats">
+  <div class="stat"><small>TOTAL NODES</small><strong id="count">0</strong></div>
+  <div class="stat"><small>HEIGHT</small><strong id="height">0</strong></div>
+  <div class="stat"><small>MINIMUM</small><strong id="min">—</strong></div>
+  <div class="stat"><small>MAXIMUM</small><strong id="max">—</strong></div>
+ </div>
+
+ <section id="lab">
+  <div class="section-label">02 / INTERACTIVE PLAYGROUND</div>
+  <h2>Build your search tree.</h2>
+  <p class="subtitle">
+   Insert, search and delete values. The tree updates automatically.
+   Duplicate values are not allowed.
+  </p>
+
+  <div class="workspace">
+
+   <div class="panel">
+    <div class="panel-title">BST CONTROLS</div>
+
+    <label>ENTER A NUMBER</label>
+    <input type="number" id="value" placeholder="Example: 50">
+
+    <div class="buttons">
+     <button class="primary wide" onclick="insert()">+ INSERT NODE</button>
+     <button class="secondary" onclick="searchNode()">SEARCH</button>
+     <button class="danger" onclick="deleteNode()">DELETE</button>
+     <button class="secondary wide" onclick="traverse('inorder')">INORDER</button>
+     <button class="secondary" onclick="traverse('preorder')">PREORDER</button>
+     <button class="secondary" onclick="traverse('postorder')">POSTORDER</button>
+     <button class="secondary wide" onclick="showMinMax()">MIN / MAX</button>
+     <button class="primary wide" onclick="resetTree()">RESET TREE ↺</button>
+    </div>
+
+    <div class="notice" id="message">
+     Welcome! Insert a value to start building your BST.
+    </div>
+   </div>
+
+   <div class="panel">
+    <div class="visual-head">
+     <div>
+      <div class="panel-title">LIVE TREE VISUALIZATION</div>
+      <h3 style="font-family:'Space Grotesk'">Binary Search Tree</h3>
+     </div>
+     <span class="pill">BST STRUCTURE</span>
+    </div>
+
+    <div class="tree-area" id="tree">
+     <p style="color:#898087;font-size:13px">Your tree will appear here.</p>
+    </div>
+
+    <div class="panel-title">OPERATION OUTPUT</div>
+    <div class="output" id="output">Waiting for an operation...</div>
+   </div>
+
+  </div>
+ </section>
+
+ <section style="margin-top:65px">
+  <div class="section-label">03 / FUNDAMENTALS</div>
+  <h2>How does a BST work?</h2>
+  <p class="subtitle">Three fundamental properties define a binary search tree.</p>
+
+  <div class="info-grid">
+   <div class="info-card">
+    <small>RULE 01</small>
+    <h3>Left Subtree</h3>
+    <p>All values in the left subtree are smaller than the current node's value.</p>
+   </div>
+
+   <div class="info-card">
+    <small>RULE 02</small>
+    <h3>Right Subtree</h3>
+    <p>All values in the right subtree are greater than the current node's value.</p>
+   </div>
+
+   <div class="info-card">
+    <small>RULE 03</small>
+    <h3>Recursive Property</h3>
+    <p>Both the left and right subtrees must also follow the BST property.</p>
+   </div>
+  </div>
+ </section>
+
+ <section style="margin-top:65px">
+  <div class="section-label">04 / OPERATIONS</div>
+  <h2>Three essential operations.</h2>
+
+  <div class="info-grid">
+   <div class="info-card">
+    <small>01 / INSERTION</small>
+    <h3>Adding a node</h3>
+    <p>Compare the new value with the root. Move left if smaller and right if larger until an empty position is found.</p>
+   </div>
+
+   <div class="info-card">
+    <small>02 / SEARCHING</small>
+    <h3>Finding a node</h3>
+    <p>Compare the target with the current node and continue into the appropriate subtree until found or NULL is reached.</p>
+   </div>
+
+   <div class="info-card">
+    <small>03 / DELETION</small>
+    <h3>Removing a node</h3>
+    <p>Deletion handles leaf nodes, nodes with one child, and nodes with two children using an inorder successor or predecessor.</p>
+   </div>
+  </div>
+ </section>
+
+ <section style="margin-top:65px">
+  <div class="section-label">05 / DELETION CASES</div>
+  <h2>Understanding deletion.</h2>
+
+  <div class="info-grid">
+   <div class="info-card">
+    <small>CASE 01</small>
+    <h3>Leaf Node</h3>
+    <p>Simply remove the node because it has no children.</p>
+   </div>
+
+   <div class="info-card">
+    <small>CASE 02</small>
+    <h3>One Child</h3>
+    <p>Replace the deleted node with its only child.</p>
+   </div>
+
+   <div class="info-card">
+    <small>CASE 03</small>
+    <h3>Two Children</h3>
+    <p>Replace the node with its inorder successor (smallest value in the right subtree), then delete that successor from its original position.</p>
+   </div>
+  </div>
+ </section>
+
+ <section style="margin-top:65px">
+  <div class="section-label">06 / TRAVERSAL</div>
+  <h2>Visiting every node.</h2>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>TRAVERSAL</th><th>ORDER</th><th>APPLICATION</th></tr>
+    </thead>
+    <tbody>
+     <tr><td>Inorder</td><td>Left → Root → Right</td><td>Sorted output</td></tr>
+     <tr><td>Preorder</td><td>Root → Left → Right</td><td>Tree copying</td></tr>
+     <tr><td>Postorder</td><td>Left → Right → Root</td><td>Tree deletion</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+
+ <section style="margin-top:65px">
+  <div class="section-label">07 / COMPLEXITY</div>
+  <h2>Time complexity analysis.</h2>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>OPERATION</th><th>AVERAGE CASE</th><th>WORST CASE</th></tr>
+    </thead>
+    <tbody>
+     <tr><td>Insertion</td><td>O(log n)</td><td>O(n)</td></tr>
+     <tr><td>Searching</td><td>O(log n)</td><td>O(n)</td></tr>
+     <tr><td>Deletion</td><td>O(log n)</td><td>O(n)</td></tr>
+     <tr><td>Traversal</td><td>O(n)</td><td>O(n)</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <p class="subtitle">
+   Average-case complexity assumes reasonably balanced tree shapes.
+   A skewed BST may behave like a linked list.
+  </p>
+ </section>
+
+ <section style="margin-top:65px">
+  <div class="section-label">08 / APPLICATIONS</div>
+  <h2>Where are BSTs used?</h2>
+
+  <div class="apps">
+   <div class="app"><strong>Searching</strong><p>Organizing data for key-based lookup.</p></div>
+   <div class="app"><strong>Sorting</strong><p>Inorder traversal produces sorted keys.</p></div>
+   <div class="app"><strong>Sets</strong><p>Implementing ordered collections.</p></div>
+   <div class="app"><strong>Maps</strong><p>Organizing key-value data.</p></div>
+  </div>
+ </section>
+
+ <section class="viva">
+  <div class="section-label" style="color:#e6b2c0">09 / EXAM PREPARATION</div>
+  <h2>BST viva questions.</h2>
+
+  <details>
+   <summary>1. What is a Binary Search Tree?</summary>
+   <p>A BST is a binary tree in which every node follows the ordering rule: smaller values are in the left subtree and larger values are in the right subtree.</p>
+  </details>
+
+  <details>
+   <summary>2. What is the time complexity of searching?</summary>
+   <p>Average case O(log n), worst case O(n).</p>
+  </details>
+
+  <details>
+   <summary>3. Which traversal gives sorted output?</summary>
+   <p>Inorder traversal gives values in ascending order for a BST with distinct keys.</p>
+  </details>
+
+  <details>
+   <summary>4. What is an inorder successor?</summary>
+   <p>The smallest node in the right subtree of a particular node.</p>
+  </details>
+
+  <details>
+   <summary>5. Can a BST become skewed?</summary>
+   <p>Yes. Inserting already sorted values into an ordinary unbalanced BST can create a skewed tree.</p>
+  </details>
+
+  <details>
+   <summary>6. What is the maximum number of children per node?</summary>
+   <p>Two children: one left child and one right child.</p>
+  </details>
+
+  <details>
+   <summary>7. What is the difference between a binary tree and BST?</summary>
+   <p>A binary tree only restricts each node to at most two children. A BST additionally follows an ordering rule for its values.</p>
+  </details>
+
+  <details>
+   <summary>8. What happens if we delete a node with two children?</summary>
+   <p>We replace it with its inorder successor or predecessor and then remove that replacement node from its original position.</p>
+  </details>
+ </section>
+
+</main>
+
+<footer>BST · BINARY SEARCH TREE · DATA STRUCTURES</footer>
+
+<script>
+let root=null;
+let found=null;
+
+class Node{
+ constructor(value){
+  this.value=value;
+  this.left=null;
+  this.right=null;
+ }
+}
+
+function insertValue(node,value){
+ if(!node)return new Node(value);
+
+ if(value<node.value)
+  node.left=insertValue(node.left,value);
+ else if(value>node.value)
+  node.right=insertValue(node.right,value);
+
+ return node;
+}
+
+function contains(node,value){
+ if(!node)return false;
+ if(node.value===value)return true;
+
+ return value<node.value
+ ?contains(node.left,value)
+ :contains(node.right,value);
+}
+
+function deleteValue(node,value){
+ if(!node)return null;
+
+ if(value<node.value){
+  node.left=deleteValue(node.left,value);
+ }else if(value>node.value){
+  node.right=deleteValue(node.right,value);
+ }else{
+
+  if(!node.left)return node.right;
+  if(!node.right)return node.left;
+
+  let successor=node.right;
+  while(successor.left)successor=successor.left;
+
+  node.value=successor.value;
+  node.right=deleteValue(node.right,successor.value);
+ }
+
+ return node;
+}
+
+function getHeight(node){
+ if(!node)return -1;
+ return 1+Math.max(getHeight(node.left),getHeight(node.right));
+}
+
+function count(node){
+ return node?1+count(node.left)+count(node.right):0;
+}
+
+function minValue(node){
+ if(!node)return null;
+ while(node.left)node=node.left;
+ return node.value;
+}
+
+function maxValue(node){
+ if(!node)return null;
+ while(node.right)node=node.right;
+ return node.value;
+}
+
+function getInput(){
+ let input=document.getElementById('value').value;
+ if(input.trim()===''||!Number.isFinite(Number(input))){
+  notify('Enter a valid number first.');
+  return null;
+ }
+ return Number(input);
+}
+
+function notify(text){
+ document.getElementById('message').textContent=text;
+}
+
+function insert(){
+ let value=getInput();
+ if(value===null)return;
+
+ if(contains(root,value)){
+  notify('Value already exists. Duplicate keys are not allowed.');
+  return;
+ }
+
+ root=insertValue(root,value);
+ found=null;
+ document.getElementById('output').textContent=value+' inserted successfully.';
+ document.getElementById('value').value='';
+ notify('Node '+value+' inserted into the BST.');
+ render();
+}
+
+function searchNode(){
+ let value=getInput();
+ if(value===null)return;
+
+ let exists=contains(root,value);
+ found=exists?value:null;
+
+ notify(exists?'Value '+value+' found!':'Value not found in the tree.');
+ document.getElementById('output').textContent=
+ exists?'Search successful: '+value+' exists.':'Search unsuccessful: '+value+' does not exist.';
+
+ render();
+}
+
+function deleteNode(){
+ let value=getInput();
+ if(value===null)return;
+
+ if(!contains(root,value)){
+  notify('Cannot delete: value not found.');
+  return;
+ }
+
+ root=deleteValue(root,value);
+ found=null;
+
+ document.getElementById('output').textContent=value+' deleted successfully.';
+ document.getElementById('value').value='';
+ notify('Node '+value+' removed from the BST.');
+ render();
+}
+
+function walk(node,type,result){
+ if(!node)return;
+
+ if(type==='preorder')result.push(node.value);
+
+ walk(node.left,type,result);
+
+ if(type==='inorder')result.push(node.value);
+
+ walk(node.right,type,result);
+
+ if(type==='postorder')result.push(node.value);
+}
+
+function traverse(type){
+ let result=[];
+ walk(root,type,result);
+
+ document.getElementById('output').textContent=
+ result.length?result.join(' → '):'The tree is empty.';
+
+ notify(type.toUpperCase()+' traversal completed.');
+ found=null;
+ render();
+}
+
+function showMinMax(){
+ if(!root){
+  notify('Tree is empty.');
+  return;
+ }
+
+ document.getElementById('output').textContent=
+ 'Minimum: '+minValue(root)+' | Maximum: '+maxValue(root);
+
+ notify('Minimum and maximum values displayed.');
+}
+
+function resetTree(){
+ root=null;
+ found=null;
+ document.getElementById('value').value='';
+ document.getElementById('output').textContent='Tree cleared.';
+ notify('BST successfully reset.');
+ render();
+}
+
+function render(){
+ let area=document.getElementById('tree');
+ let total=count(root);
+
+ document.getElementById('count').textContent=total;
+ document.getElementById('height').textContent=total?getHeight(root):0;
+ document.getElementById('min').textContent=total?minValue(root):'—';
+ document.getElementById('max').textContent=total?maxValue(root):'—';
+
+ if(!root){
+  area.innerHTML='<p style="color:#898087;font-size:13px">Insert values to build your BST.</p>';
+  return;
+ }
+
+ let maxDepth=Math.min(getHeight(root),5);
+ let width=Math.max(400,Math.pow(2,maxDepth)*90);
+ let svg='<svg viewBox="0 0 '+width+' 330">';
+
+ function draw(node,x,y,offset){
+  if(!node)return;
+
+  let childY=y+75;
+  let next=offset/2;
+
+  if(node.left){
+   svg+='<line class="edge" x1="'+x+'" y1="'+y+'" x2="'+(x-next)+'" y2="'+childY+'"/>';
+   draw(node.left,x-next,childY,next);
+  }
+
+  if(node.right){
+   svg+='<line class="edge" x1="'+x+'" y1="'+y+'" x2="'+(x+next)+'" y2="'+childY+'"/>';
+   draw(node.right,x+next,childY,next);
+  }
+
+  let cls='tree-node'+(node.value===found?' found':'');
+
+  svg+='<g class="'+cls+'">';
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="21"/>';
+  svg+='<text x="'+x+'" y="'+y+'">'+node.value+'</text>';
+  svg+='</g>';
+ }
+
+ draw(root,width/2,35,width/4);
+ svg+='</svg>';
+
+ area.innerHTML=svg;
+}
+
+render();
+</script>
+
+</body>
+</html>

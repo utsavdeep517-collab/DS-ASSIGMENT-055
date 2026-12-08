@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRAVERSAL</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    background:#f4f0e8;
+    color:#252820;
+    font-family:'Outfit',sans-serif;
+}
+
+nav{
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid #d9d3c8;
+    background:#f9f7f1;
+}
+
+.logo{font-weight:800;letter-spacing:3px;font-size:21px}
+.logo span{color:#df623f}
+nav small{font-family:'DM Mono';font-size:10px;color:#888}
+
+.hero{
+    padding:75px 9%;
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:30px;
+    align-items:center;
+    background:#e7e8dc;
+}
+
+.tag{
+    color:#b35d43;
+    font-family:'DM Mono';
+    font-size:11px;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:clamp(55px,9vw,100px);
+    line-height:.95;
+    letter-spacing:-5px;
+}
+
+.hero h1 span{color:#d96847}
+
+.hero p{
+    margin-top:23px;
+    max-width:470px;
+    color:#77786d;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.hero-art{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:230px;
+}
+
+.tree-art{
+    width:240px;
+    height:220px;
+    position:relative;
+}
+
+.circle{
+    position:absolute;
+    width:48px;height:48px;
+    background:#df704e;
+    color:white;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-weight:700;
+    box-shadow:0 5px 15px #0002;
+    z-index:2;
+}
+
+.c1{top:0;left:96px}
+.c2{top:90px;left:24px}
+.c3{top:90px;right:24px}
+.c4{bottom:0;left:0}
+.c5{bottom:0;left:72px}
+.c6{bottom:0;right:72px}
+.c7{bottom:0;right:0}
+
+.line{
+    position:absolute;
+    background:#9e9c84;
+    height:2px;
+    transform-origin:left;
+}
+
+.l1{width:100px;top:54px;left:119px;transform:rotate(130deg)}
+.l2{width:100px;top:54px;left:119px;transform:rotate(50deg)}
+.l3{width:65px;top:130px;left:47px;transform:rotate(55deg)}
+.l4{width:65px;top:130px;left:47px;transform:rotate(-55deg)}
+.l5{width:65px;top:130px;left:192px;transform:rotate(125deg)}
+.l6{width:65px;top:130px;left:192px;transform:rotate(-125deg)}
+
+.container{max-width:1150px;margin:auto;padding:40px 5%}
+
+.heading{
+    font-size:25px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.sub{
+    color:#88877d;
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+.tabs{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+
+.tabs button{
+    padding:13px 19px;
+    border:1px solid #d9d3c8;
+    background:#faf8f2;
+    border-radius:5px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.tabs button.active{
+    background:#282e28;
+    color:white;
+    border-color:#282e28;
+}
+
+.workspace{
+    display:grid;
+    grid-template-columns:1fr 300px;
+    gap:20px;
+}
+
+.panel{
+    background:#fffdf8;
+    border:1px solid #e3ded3;
+    border-radius:8px;
+    padding:24px;
+}
+
+.panel-title{
+    font-size:11px;
+    color:#b35d43;
+    font-family:'DM Mono';
+    letter-spacing:1px;
+    margin-bottom:15px;
+}
+
+.tree{
+    min-height:330px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding-top:20px;
+    overflow:hidden;
+}
+
+.tree svg{
+    width:100%;
+    max-width:530px;
+    height:300px;
+    overflow:visible;
+}
+
+.edge{
+    stroke:#c9c4b8;
+    stroke-width:3;
+    fill:none;
+}
+
+.node circle{
+    fill:#eee9dc;
+    stroke:#d2c9b8;
+    stroke-width:2;
+    transition:.3s;
+}
+
+.node text{
+    font-family:'DM Mono';
+    font-size:15px;
+    fill:#393a32;
+    text-anchor:middle;
+    dominant-baseline:middle;
+}
+
+.node.visited circle{
+    fill:#df704e;
+    stroke:#df704e;
+}
+
+.node.visited text{fill:white}
+
+.node.current circle{
+    fill:#a7c7a1;
+    stroke:#507b4d;
+    stroke-width:4;
+}
+
+.node.current text{fill:#263c28}
+
+.controls{
+    display:grid;
+    gap:12px;
+}
+
+button.action{
+    padding:12px;
+    border:none;
+    border-radius:5px;
+    background:#292f29;
+    color:white;
+    font-family:inherit;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button.secondary{
+    background:#eae7dc;
+    color:#30342c;
+}
+
+button:disabled{opacity:.4;cursor:not-allowed}
+
+input{
+    width:100%;
+    padding:11px;
+    border:1px solid #ddd7ca;
+    background:#f9f7f1;
+    border-radius:5px;
+    outline:none;
+    font-family:inherit;
+}
+
+input:focus{border-color:#d96847}
+
+.output{
+    min-height:55px;
+    padding:14px;
+    background:#f0eee5;
+    border-radius:5px;
+    font-family:'DM Mono';
+    font-size:13px;
+    line-height:2;
+    word-break:break-word;
+}
+
+.stat{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid #e8e3d9;
+    font-size:13px;
+}
+
+.stat b{color:#b35d43}
+
+.progress{
+    height:6px;
+    background:#e8e4d9;
+    border-radius:10px;
+    overflow:hidden;
+    margin:12px 0;
+}
+
+.progress div{
+    height:100%;
+    width:0;
+    background:#df704e;
+    transition:.3s;
+}
+
+.explanation{
+    margin-top:35px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.info{
+    background:#e7e8dc;
+    padding:23px;
+    border-radius:7px;
+}
+
+.info h3{font-size:18px;margin-bottom:10px}
+.info p{font-size:12px;line-height:1.8;color:#73766c}
+.info .number{
+    font-family:'DM Mono';
+    color:#d96847;
+    font-size:12px;
+    margin-bottom:12px;
+}
+
+.viva{
+    margin-top:35px;
+    padding:27px;
+    background:#282e28;
+    color:white;
+    border-radius:8px;
+}
+
+.viva h2{color:#e7a181;margin-bottom:20px}
+
+.viva details{
+    padding:15px 0;
+    border-bottom:1px solid #ffffff25;
+    font-size:13px;
+}
+
+.viva summary{cursor:pointer;font-weight:600}
+.viva details p{color:#c9cec3;margin-top:12px;line-height:1.8}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#999;
+    font-family:'DM Mono';
+    font-size:10px;
+}
+
+@media(max-width:800px){
+    .hero{grid-template-columns:1fr}
+    .workspace{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">TRAVERSAL<span>.</span></div>
+    <small>DSA / TREE ALGORITHMS</small>
+</nav>
+
+<section class="hero">
+    <div>
+        <div class="tag">01 — TREE DATA STRUCTURES</div>
+        <h1>TRAVER<br><span>SAL.</span></h1>
+        <p>
+            Every tree has a story. Traversal determines the
+            order in which its nodes are visited. Explore
+            three fundamental binary tree traversal algorithms
+            through an interactive visual experience.
+        </p>
+    </div>
+
+    <div class="hero-art">
+        <div class="tree-art">
+            <div class="line l1"></div>
+            <div class="line l2"></div>
+            <div class="line l3"></div>
+            <div class="line l4"></div>
+            <div class="line l5"></div>
+            <div class="line l6"></div>
+            <div class="circle c1">A</div>
+            <div class="circle c2">B</div>
+            <div class="circle c3">C</div>
+            <div class="circle c4">D</div>
+            <div class="circle c5">E</div>
+            <div class="circle c6">F</div>
+            <div class="circle c7">G</div>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+
+    <div class="heading">Explore the algorithms.</div>
+    <p class="sub">Select a traversal method and watch the tree come alive.</p>
+
+    <div class="tabs">
+        <button class="active" onclick="setMode('inorder',this)">Inorder</button>
+        <button onclick="setMode('preorder',this)">Preorder</button>
+        <button onclick="setMode('postorder',this)">Postorder</button>
+    </div>
+
+    <section class="workspace">
+
+        <div class="panel">
+            <div class="panel-title">02 / VISUAL TREE</div>
+            <h2 id="modeTitle">Inorder Traversal</h2>
+
+            <div class="tree" id="tree"></div>
+
+            <div class="panel-title">TRAVERSAL OUTPUT</div>
+            <div class="output" id="output">Press START to begin...</div>
+
+            <div class="progress"><div id="bar"></div></div>
+
+            <p style="font-size:11px;color:#999" id="step">
+                Step 0 of 7
+            </p>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">03 / CONTROL CENTRE</div>
+            <h2 style="font-size:21px;margin-bottom:20px">Run algorithm</h2>
+
+            <div class="controls">
+                <button class="action" onclick="start()">▶ START</button>
+                <button class="action secondary" onclick="next()">NEXT STEP →</button>
+                <button class="action secondary" onclick="reset()">↺ RESET</button>
+            </div>
+
+            <div style="margin-top:25px">
+                <div class="panel-title">CURRENT STATUS</div>
+                <div id="status" style="font-size:13px;line-height:1.8">
+                    Ready to traverse.
+                </div>
+            </div>
+
+            <div style="margin-top:22px">
+                <div class="panel-title">TREE INFORMATION</div>
+                <div class="stat"><span>Total nodes</span><b>7</b></div>
+                <div class="stat"><span>Tree height</span><b>3</b></div>
+                <div class="stat"><span>Root node</span><b>A</b></div>
+                <div class="stat"><span>Time complexity</span><b>O(n)</b></div>
+                <div class="stat"><span>Space complexity</span><b>O(h)</b></div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="explanation">
+        <div class="heading">Three ways to explore.</div>
+        <p class="sub">Understand the logic behind each traversal technique.</p>
+
+        <div class="cards">
+
+            <div class="info">
+                <div class="number">01 / LNR</div>
+                <h3>Inorder</h3>
+                <p>
+                    First visit the left subtree, then the root,
+                    and finally the right subtree. In a binary
+                    search tree, this produces sorted output.
+                </p>
+            </div>
+
+            <div class="info">
+                <div class="number">02 / NLR</div>
+                <h3>Preorder</h3>
+                <p>
+                    Visit the root first, then traverse the
+                    left subtree followed by the right subtree.
+                    Useful for creating tree copies.
+                </p>
+            </div>
+
+            <div class="info">
+                <div class="number">03 / LRN</div>
+                <h3>Postorder</h3>
+                <p>
+                    Visit the left subtree, then the right
+                    subtree, and finally the root. Useful
+                    when deleting an entire tree.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="viva">
+        <h2>Quick viva check.</h2>
+
+        <details>
+            <summary>1. What is tree traversal?</summary>
+            <p>Tree traversal is the process of visiting every node of a tree exactly once in a particular order.</p>
+        </details>
+
+        <details>
+            <summary>2. Which traversal gives sorted output in a BST?</summary>
+            <p>Inorder traversal gives the elements in ascending order for a binary search tree with distinct keys.</p>
+        </details>
+
+        <details>
+            <summary>3. What is the time complexity of traversal?</summary>
+            <p>O(n), because every node is visited exactly once.</p>
+        </details>
+
+        <details>
+            <summary>4. Which traversal visits the root last?</summary>
+            <p>Postorder traversal.</p>
+        </details>
+
+        <details>
+            <summary>5. Which data structure is commonly used for iterative DFS traversal?</summary>
+            <p>A stack is commonly used for iterative depth-first traversal.</p>
+        </details>
+
+    </section>
+
+</main>
+
+<footer>TRAVERSAL — DATA STRUCTURES & ALGORITHMS</footer>
+
+<script>
+const nodes=[
+ {id:'A',x:250,y:35},
+ {id:'B',x:125,y:125},
+ {id:'C',x:375,y:125},
+ {id:'D',x:65,y:225},
+ {id:'E',x:185,y:225},
+ {id:'F',x:315,y:225},
+ {id:'G',x:435,y:225}
+];
+
+const edges=[
+ [0,1],[0,2],[1,3],[1,4],[2,5],[2,6]
+];
+
+const orders={
+ inorder:[3,1,4,0,5,2,6],
+ preorder:[0,1,3,4,2,5,6],
+ postorder:[3,4,1,5,6,2,0]
+};
+
+let mode='inorder';
+let order=orders[mode];
+let position=0;
+
+function renderTree(){
+
+ let svg='<svg viewBox="0 0 500 270">';
+
+ edges.forEach(([a,b])=>{
+  svg+=`<line class="edge" x1="${nodes[a].x}" y1="${nodes[a].y}" x2="${nodes[b].x}" y2="${nodes[b].y}"/>`;
+ });
+
+ nodes.forEach((n,i)=>{
+
+  let cls='node';
+
+  if(order.slice(0,position).includes(i))cls+=' visited';
+  if(position<order.length && order[position]===i)cls+=' current';
+
+  svg+=`<g class="${cls}">
+  <circle cx="${n.x}" cy="${n.y}" r="22"/>
+  <text x="${n.x}" y="${n.y}">${n.id}</text>
+  </g>`;
+ });
+
+ svg+='</svg>';
+
+ document.getElementById('tree').innerHTML=svg;
+}
+
+function setMode(m,button){
+
+ mode=m;
+ order=orders[m];
+ position=0;
+
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+
+ document.getElementById('modeTitle').textContent=
+ m.charAt(0).toUpperCase()+m.slice(1)+' Traversal';
+
+ reset();
+}
+
+function update(){
+
+ renderTree();
+
+ let visited=order.slice(0,position).map(i=>nodes[i].id);
+
+ document.getElementById('output').textContent=
+ visited.length ? visited.join(' → ') : 'Press START to begin...';
+
+ document.getElementById('step').textContent=
+ 'Step '+position+' of '+order.length;
+
+ document.getElementById('bar').style.width=
+ (position/order.length*100)+'%';
+
+ if(position===0){
+  document.getElementById('status').textContent='Ready to start traversal.';
+ }else if(position===order.length){
+  document.getElementById('status').textContent='Traversal completed successfully! All nodes visited.';
+ }else{
+  let current=nodes[order[position-1]].id;
+  document.getElementById('status').textContent=
+  'Visited node '+current+'. Move to the next node.';
+ }
+}
+
+function next(){
+
+ if(position>=order.length)return;
+
+ position++;
+ update();
+}
+
+function start(){
+
+ position=0;
+ update();
+
+ let timer=setInterval(()=>{
+  if(position>=order.length){
+   clearInterval(timer);
+   return;
+  }
+  next();
+ },750);
+}
+
+function reset(){
+ position=0;
+ update();
+}
+
+renderTree();
+update();
+</script>
+
+</body>
+</html>

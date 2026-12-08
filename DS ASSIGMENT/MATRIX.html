@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPARSE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Outfit:wght@500;600;700;800&display=swap');
+
+:root {
+    --bg: #f5f6f2;
+    --white: #ffffff;
+    --black: #20251f;
+    --green: #a6d957;
+    --darkgreen: #456b27;
+    --grey: #8b9387;
+    --border: #e1e5dc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+}
+
+nav {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 23px;
+    letter-spacing: 4px;
+}
+
+nav small {
+    color: var(--grey);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+}
+
+.hero {
+    padding: 65px 8%;
+    background: #e9eddf;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero:after {
+    content: "0 1";
+    position: absolute;
+    right: 5%;
+    top: -20px;
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(100px, 20vw, 220px);
+    font-weight: bold;
+    color: #456b270b;
+    pointer-events: none;
+}
+
+.eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--darkgreen);
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(55px, 9vw, 95px);
+    letter-spacing: -4px;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 span {
+    color: #759e39;
+}
+
+.hero p {
+    max-width: 550px;
+    color: #6e7966;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.container {
+    max-width: 1150px;
+    padding: 35px 5%;
+    margin: auto;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: white;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.stat label {
+    display: block;
+    color: var(--grey);
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-family: 'Space Mono', monospace;
+}
+
+.stat strong {
+    display: block;
+    margin-top: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+}
+
+.stat strong.green {
+    color: var(--darkgreen);
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 23px;
+    margin-bottom: 20px;
+}
+
+.section-label {
+    color: var(--darkgreen);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 12px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    background: #f7f8f4;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #85a94b;
+}
+
+button {
+    padding: 12px 14px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.primary {
+    background: var(--black);
+    color: white;
+}
+
+.green-btn {
+    background: var(--green);
+    color: #26351b;
+}
+
+.light-btn {
+    background: #eef0e9;
+    color: var(--black);
+}
+
+.red-btn {
+    background: #f5e6e2;
+    color: #b54c3d;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.full {
+    grid-column: span 2;
+}
+
+.status {
+    margin-top: 17px;
+    padding: 13px;
+    background: #eff4e7;
+    border-left: 4px solid #8ab54d;
+    color: #456b27;
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 45px;
+}
+
+.matrix-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.matrix-scroll {
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.matrix {
+    border-collapse: separate;
+    border-spacing: 6px;
+    margin: auto;
+}
+
+.matrix td, .matrix th {
+    width: 48px;
+    height: 43px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    border-radius: 4px;
+}
+
+.matrix th {
+    background: #edf0e8;
+    color: #67715f;
+    font-size: 11px;
+}
+
+.matrix td {
+    background: #f2f4ee;
+    font-weight: bold;
+}
+
+.matrix td.zero {
+    color: #c0c6bb;
+}
+
+.matrix td.nonzero {
+    background: #dff0bd;
+    color: #456b27;
+}
+
+.triplet {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.triplet th {
+    background: var(--black);
+    color: white;
+    padding: 12px;
+    font-size: 12px;
+}
+
+.triplet td {
+    text-align: center;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+}
+
+.triplet tr:first-child td {
+    background: #eaf1dc;
+    font-weight: bold;
+}
+
+.triplet tr:not(:first-child):hover td {
+    background: #f4f7ed;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.explanation {
+    background: #22291f;
+    color: white;
+    border-radius: 8px;
+    padding: 27px;
+    margin-top: 20px;
+}
+
+.explanation h2 {
+    color: var(--green);
+}
+
+.explanation p {
+    color: #c4cdbb;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.explanation-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.explanation-item {
+    padding: 16px;
+    background: #ffffff0c;
+    border: 1px solid #ffffff20;
+    border-radius: 6px;
+}
+
+.explanation-item b {
+    display: block;
+    color: var(--green);
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.explanation-item span {
+    color: #bdc7b7;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+footer {
+    padding: 27px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--grey);
+    letter-spacing: 1px;
+}
+
+@media(max-width:800px) {
+    .grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .explanation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 45px 6%;
+    }
+
+    .card, .matrix-panel {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">SPARSE<span style="color:#a6d957">.</span></div>
+    <small>DATA STRUCTURES / 04</small>
+</nav>
+
+<section class="hero">
+
+    <div class="eyebrow">DATA STRUCTURES & ALGORITHMS</div>
+
+    <h1>SPARSE<span>.</span></h1>
+
+    <p>
+        Explore sparse matrices and understand how memory
+        can be saved by storing only non-zero elements.
+        Create a matrix, convert it into triplet form and
+        visualize its compact representation.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <section class="stats">
+
+        <div class="stat">
+            <label>ROWS</label>
+            <strong id="rowsStat">3</strong>
+        </div>
+
+        <div class="stat">
+            <label>COLUMNS</label>
+            <strong id="colsStat">3</strong>
+        </div>
+
+        <div class="stat">
+            <label>NON-ZERO</label>
+            <strong class="green" id="nonzeroStat">3</strong>
+        </div>
+
+        <div class="stat">
+            <label>ZERO ELEMENTS</label>
+            <strong id="zeroStat">6</strong>
+        </div>
+
+    </section>
+
+    <section class="grid-layout">
+
+        <div class="card">
+
+            <div class="section-label">01 / MATRIX INPUT</div>
+
+            <h2>Create Matrix</h2>
+
+            <label for="rows">Number of rows</label>
+
+            <input type="number" id="rows" value="3"
+            min="1" max="8">
+
+            <label for="cols">Number of columns</label>
+
+            <input type="number" id="cols" value="3"
+            min="1" max="8">
+
+            <div class="buttons">
+
+                <button class="primary full" onclick="createMatrix()">
+                    CREATE MATRIX
+                </button>
+
+                <button class="green-btn full" onclick="sampleMatrix()">
+                    LOAD SAMPLE
+                </button>
+
+            </div>
+
+            <div id="inputArea"></div>
+
+            <div class="buttons">
+
+                <button class="primary full" onclick="convertMatrix()">
+                    CONVERT TO SPARSE
+                </button>
+
+                <button class="red-btn full" onclick="resetAll()">
+                    RESET EVERYTHING
+                </button>
+
+            </div>
+
+            <div class="status" id="status">
+                Enter matrix dimensions or load a sample.
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="matrix-panel">
+
+                <div class="section-label">02 / ORIGINAL MATRIX</div>
+
+                <h2>Input Matrix</h2>
+
+                <div class="matrix-scroll" id="original">
+                    <p style="text-align:center;color:#89938a">
+                        Create a matrix to begin.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="matrix-panel">
+
+                <div class="section-label">03 / SPARSE REPRESENTATION</div>
+
+                <h2>Triplet Matrix</h2>
+
+                <div class="table-wrap" id="triplet">
+                    <p style="text-align:center;color:#89938a">
+                        Convert your matrix to see the result.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="matrix-panel">
+
+                <div class="section-label">04 / MEMORY ANALYSIS</div>
+
+                <h2>Storage Comparison</h2>
+
+                <p style="font-size:12px;color:#89938a;line-height:1.8"
+                id="memory">
+                    Convert the matrix to compare storage requirements.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="explanation">
+
+        <div class="section-label" style="color:#a6d957">
+            05 / UNDERSTANDING THE CONCEPT
+        </div>
+
+        <h2>What is a Sparse Matrix?</h2>
+
+        <p>
+            A sparse matrix is a matrix in which most of its
+            elements are zero. Instead of storing every element,
+            we can store only the non-zero values along with
+            their row and column positions. This reduces storage
+            requirements when the matrix contains many zeros.
+        </p>
+
+        <div class="explanation-grid">
+
+            <div class="explanation-item">
+                <b>01 — ROW</b>
+                <span>Represents the row index of a non-zero element.</span>
+            </div>
+
+            <div class="explanation-item">
+                <b>02 — COLUMN</b>
+                <span>Represents the column index of a non-zero element.</span>
+            </div>
+
+            <div class="explanation-item">
+                <b>03 — VALUE</b>
+                <span>Stores the actual non-zero matrix value.</span>
+            </div>
+
+        </div>
+
+        <p style="margin-top:20px">
+            <strong style="color:#a6d957">Triplet Representation:</strong>
+            The first row stores the total number of rows,
+            columns and non-zero elements. Each subsequent row
+            stores the row index, column index and value of
+            one non-zero element. Indices start from 0.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    SPARSE &nbsp; | &nbsp; DATA STRUCTURES AND ALGORITHMS
+</footer>
+
+<script>
+
+let matrix = [];
+let converted = false;
+
+function message(text) {
+    document.getElementById("status").textContent = text;
+}
+
+function createMatrix() {
+
+    let rows = Number(document.getElementById("rows").value);
+    let cols = Number(document.getElementById("cols").value);
+
+    if(!Number.isInteger(rows) || !Number.isInteger(cols) ||
+       rows < 1 || cols < 1 || rows > 8 || cols > 8) {
+
+        message("Please enter dimensions between 1 and 8.");
+        return;
+    }
+
+    matrix = Array.from({length: rows}, () =>
+        Array(cols).fill(0)
+    );
+
+    converted = false;
+
+    document.getElementById("inputArea").innerHTML = "";
+
+    let area = document.getElementById("inputArea");
+
+    let heading = document.createElement("label");
+    heading.textContent = "Enter matrix values";
+    area.appendChild(heading);
+
+    for(let i=0; i<rows; i++) {
+
+        let line = document.createElement("div");
+
+        line.style.display = "grid";
+        line.style.gridTemplateColumns =
+            "repeat(" + cols + ",1fr)";
+        line.style.gap = "5px";
+        line.style.marginBottom = "6px";
+
+        for(let j=0; j<cols; j++) {
+
+            let input = document.createElement("input");
+
+            input.type = "number";
+            input.value = "0";
+            input.dataset.row = i;
+            input.dataset.col = j;
+
+            input.style.padding = "10px";
+            input.style.minWidth = "0";
+
+            line.appendChild(input);
+
+        }
+
+        area.appendChild(line);
+
+    }
+
+    renderOriginal();
+    clearTriplet();
+
+    updateStats();
+
+    message("Matrix created! Enter your values and convert.");
+}
+
+function readInputs() {
+
+    let inputs = document.querySelectorAll(
+        "#inputArea input"
+    );
+
+    if(inputs.length === 0) {
+        message("Create a matrix first.");
+        return false;
+    }
+
+    let rows = matrix.length;
+    let cols = matrix[0].length;
+
+    let updated = Array.from({length: rows}, () =>
+        Array(cols).fill(0)
+    );
+
+    for(let input of inputs) {
+
+        let value = Number(input.value);
+
+        if(input.value.trim() === "" || !Number.isFinite(value)) {
+            message("Please enter valid numbers in all cells.");
+            return false;
+        }
+
+        updated[Number(input.dataset.row)]
+              [Number(input.dataset.col)] = value;
+
+    }
+
+    matrix = updated;
+
+    return true;
+}
+
+function renderOriginal() {
+
+    let area = document.getElementById("original");
+
+    if(matrix.length === 0) return;
+
+    let html = '<table class="matrix"><tbody>';
+
+    matrix.forEach(function(row) {
+
+        html += "<tr>";
+
+        row.forEach(function(value) {
+
+            let cls = value === 0 ? "zero" : "nonzero";
+
+            html += '<td class="' + cls + '">' +
+                value + '</td>';
+
+        });
+
+        html += "</tr>";
+
+    });
+
+    html += "</tbody></table>";
+
+    area.innerHTML = html;
+}
+
+function convertMatrix() {
+
+    if(!readInputs()) return;
+
+    renderOriginal();
+
+    let triplets = [];
+
+    let rows = matrix.length;
+    let cols = matrix[0].length;
+
+    let count = 0;
+
+    for(let i=0; i<rows; i++) {
+
+        for(let j=0; j<cols; j++) {
+
+            if(matrix[i][j] !== 0) {
+
+                triplets.push([i,j,matrix[i][j]]);
+
+                count++;
+
+            }
+
+        }
+
+    }
+
+    let result = [[rows,cols,count], ...triplets];
+
+    let html = '<table class="triplet"><thead><tr>' +
+        '<th>ROW</th><th>COLUMN</th><th>VALUE</th>' +
+        '</tr></thead><tbody>';
+
+    result.forEach(function(row) {
+
+        html += "<tr>";
+
+        row.forEach(function(value) {
+
+            html += "<td>" + value + "</td>";
+
+        });
+
+        html += "</tr>";
+
+    });
+
+    html += "</tbody></table>";
+
+    document.getElementById("triplet").innerHTML = html;
+
+    converted = true;
+
+    let total = rows * cols;
+    let zeros = total - count;
+
+    let normalStorage = total;
+    let sparseStorage = result.length * 3;
+
+    let saved = normalStorage - sparseStorage;
+
+    let percentage = (saved / normalStorage * 100).toFixed(1);
+
+    let storageMessage = `
+        <b>Normal matrix:</b> ${normalStorage} values<br>
+        <b>Triplet representation:</b> ${sparseStorage} values<br>
+        <b>Non-zero elements:</b> ${count}<br>
+        <b>Zero elements:</b> ${zeros}<br><br>
+        <b>Storage difference:</b> ${saved} values
+        (${percentage}% ${saved >= 0 ? "less" : "more"} storage entries).
+    `;
+
+    document.getElementById("memory").innerHTML = storageMessage;
+
+    updateStats();
+
+    message("Conversion successful! " + count +
+        " non-zero elements stored in triplet form.");
+}
+
+function updateStats() {
+
+    if(matrix.length === 0) return;
+
+    let rows = matrix.length;
+    let cols = matrix[0].length;
+
+    let count = matrix.flat().filter(x => x !== 0).length;
+
+    document.getElementById("rowsStat").textContent = rows;
+    document.getElementById("colsStat").textContent = cols;
+    document.getElementById("nonzeroStat").textContent = count;
+    document.getElementById("zeroStat").textContent =
+        rows * cols - count;
+}
+
+function clearTriplet() {
+
+    document.getElementById("triplet").innerHTML =
+        '<p style="text-align:center;color:#89938a;padding:20px">' +
+        'Convert your matrix to see the result.</p>';
+
+    document.getElementById("memory").textContent =
+        "Convert the matrix to compare storage requirements.";
+}
+
+function sampleMatrix() {
+
+    matrix = [
+        [0,0,3],
+        [0,4,0],
+        [5,0,0]
+    ];
+
+    document.getElementById("rows").value = 3;
+    document.getElementById("cols").value = 3;
+
+    createMatrix();
+
+    let inputs = document.querySelectorAll("#inputArea input");
+
+    matrix.flat().forEach(function(value,index) {
+        inputs[index].value = value;
+    });
+
+    readInputs();
+    renderOriginal();
+    updateStats();
+
+    message("Sample matrix loaded. Click Convert to Sparse.");
+
+}
+
+function resetAll() {
+
+    matrix = [];
+    converted = false;
+
+    document.getElementById("inputArea").innerHTML = "";
+
+    document.getElementById("original").innerHTML =
+        '<p style="text-align:center;color:#89938a">' +
+        'Create a matrix to begin.</p>';
+
+    clearTriplet();
+
+    document.getElementById("rowsStat").textContent = "0";
+    document.getElementById("colsStat").textContent = "0";
+    document.getElementById("nonzeroStat").textContent = "0";
+    document.getElementById("zeroStat").textContent = "0";
+
+    message("Everything has been reset.");
+
+}
+
+sampleMatrix();
+
+</script>
+
+</body>
+</html>

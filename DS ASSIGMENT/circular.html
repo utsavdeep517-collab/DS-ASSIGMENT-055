@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSLL</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+    --cream: #f6f1e9;
+    --orange: #d76b45;
+    --navy: #253344;
+    --white: #fffefa;
+    --muted: #99968e;
+    --border: #e8dfd2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+}
+
+nav {
+    padding: 19px 7%;
+    background: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+nav small {
+    font-family: 'Space Mono', monospace;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.hero {
+    padding: 65px 8%;
+    background: #eae0d2;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero:after {
+    content: "↻";
+    position: absolute;
+    right: 8%;
+    top: -60px;
+    font-size: 270px;
+    color: #d76b450d;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(55px, 9vw, 90px);
+    line-height: 1;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    margin-top: 20px;
+    max-width: 530px;
+    font-size: 14px;
+    color: #77766e;
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.stat label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.stat strong {
+    display: block;
+    margin-top: 9px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 29px;
+    color: var(--orange);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 23px;
+    margin-bottom: 20px;
+}
+
+.section-label {
+    font-family: 'Space Mono', monospace;
+    color: var(--orange);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 12px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    background: #faf8f3;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: var(--orange);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 12px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+.primary {
+    background: var(--navy);
+    color: white;
+}
+
+.orange {
+    background: var(--orange);
+    color: white;
+}
+
+.light {
+    background: #eee8dc;
+    color: var(--navy);
+}
+
+.danger {
+    background: #f8e4dd;
+    color: #b94d35;
+}
+
+.full {
+    grid-column: span 2;
+}
+
+.status {
+    margin-top: 17px;
+    background: #f7eae1;
+    border-left: 4px solid var(--orange);
+    padding: 13px;
+    color: #96523b;
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 47px;
+}
+
+.visual {
+    background: #fffefa;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.visual p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: -10px;
+}
+
+.list-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    min-height: 190px;
+    padding: 30px 5px;
+}
+
+.node {
+    min-width: 65px;
+    display: flex;
+    overflow: hidden;
+    background: white;
+    border: 2px solid var(--orange);
+    border-radius: 7px;
+    box-shadow: 0 4px 12px #2533440b;
+    animation: appear .3s ease;
+}
+
+.node-value {
+    padding: 14px 12px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.pointer {
+    background: var(--orange);
+    color: white;
+    width: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.node.highlight {
+    border-color: #4e8d5a;
+    box-shadow: 0 0 0 4px #4e8d5a30;
+}
+
+.node.highlight .pointer {
+    background: #4e8d5a;
+}
+
+.arrow {
+    color: var(--orange);
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.loop {
+    width: 100%;
+    text-align: center;
+    color: #4e8d5a;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    padding: 10px;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+    margin: auto;
+}
+
+.history {
+    max-height: 190px;
+    overflow-y: auto;
+}
+
+.history div {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 3px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.history span {
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+}
+
+.concept {
+    padding: 30px;
+    background: var(--navy);
+    border-radius: 9px;
+    color: white;
+    margin-top: 10px;
+}
+
+.concept h2 {
+    color: #e9a17d;
+}
+
+.concept > p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #c7d0d9;
+}
+
+.concept-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.concept-item {
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    border-radius: 6px;
+    padding: 16px;
+}
+
+.concept-item b {
+    display: block;
+    color: #e9a17d;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.concept-item span {
+    color: #c7d0d9;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 28px;
+    text-align: center;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:800px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .stats {
+        gap: 7px;
+    }
+
+    .stat {
+        padding: 12px;
+    }
+
+    .stat strong {
+        font-size: 22px;
+    }
+
+    .stat label {
+        font-size: 8px;
+    }
+
+    .concept-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 45px 6%;
+    }
+
+    .card, .visual {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">CSLL<span>.</span></div>
+    <small>DATA STRUCTURES / 05</small>
+</nav>
+
+<section class="hero">
+
+    <div class="eyebrow">DATA STRUCTURES & ALGORITHMS</div>
+
+    <h1>CSLL<span>.</span></h1>
+
+    <p>
+        A Circular Singly Linked List is a dynamic data structure
+        in which the last node connects back to the first node,
+        forming a continuous loop. Explore its operations
+        through an interactive visualization.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <section class="stats">
+
+        <div class="stat">
+            <label>TOTAL NODES</label>
+            <strong id="count">00</strong>
+        </div>
+
+        <div class="stat">
+            <label>HEAD VALUE</label>
+            <strong id="head">NULL</strong>
+        </div>
+
+        <div class="stat">
+            <label>TAIL VALUE</label>
+            <strong id="tail">NULL</strong>
+        </div>
+
+    </section>
+
+    <section class="layout">
+
+        <div class="card">
+
+            <div class="section-label">01 / NODE OPERATIONS</div>
+
+            <h2>Manage List</h2>
+
+            <label for="value">Enter node value</label>
+
+            <input type="text" id="value"
+            maxlength="10" placeholder="Enter data...">
+
+            <label for="position">Position (1-based)</label>
+
+            <input type="number" id="position"
+            min="1" placeholder="Enter position...">
+
+            <div class="buttons">
+
+                <button class="primary"
+                onclick="insertBegin()">Insert Begin</button>
+
+                <button class="primary"
+                onclick="insertEnd()">Insert End</button>
+
+                <button class="orange"
+                onclick="insertAt()">Insert Position</button>
+
+                <button class="orange"
+                onclick="deleteAt()">Delete Position</button>
+
+                <button class="light"
+                onclick="deleteBegin()">Delete Begin</button>
+
+                <button class="light"
+                onclick="deleteEnd()">Delete End</button>
+
+                <button class="light full"
+                onclick="search()">Search Element</button>
+
+                <button class="danger full"
+                onclick="resetList()">Reset List</button>
+
+            </div>
+
+            <div class="status" id="status">
+                Welcome! Insert your first node.
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="visual">
+
+                <div class="section-label">02 / LIVE VISUALIZATION</div>
+
+                <h2>Circular Linked List</h2>
+
+                <p>Observe how the last node points back to HEAD.</p>
+
+                <div class="list-area" id="listArea">
+                    <div class="empty">Your circular list is empty.</div>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="section-label">03 / RECENT ACTIVITY</div>
+
+                <h2>Operation History</h2>
+
+                <div class="history" id="history">
+                    <p style="font-size:12px;color:#99968e">
+                        No operations performed yet.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="concept">
+
+        <div class="section-label" style="color:#e9a17d">
+            04 / THE CONCEPT
+        </div>
+
+        <h2>What is a Circular Singly Linked List?</h2>
+
+        <p>
+            A Circular Singly Linked List is a linked list
+            where every node contains two parts: data and
+            a pointer to the next node. Unlike a normal singly
+            linked list, the last node does not point to NULL.
+            Instead, it points back to the first node (HEAD),
+            creating a circular structure.
+        </p>
+
+        <div class="concept-grid">
+
+            <div class="concept-item">
+                <b>01 — HEAD</b>
+                <span>Points to the first node in the circular list.</span>
+            </div>
+
+            <div class="concept-item">
+                <b>02 — NEXT</b>
+                <span>Stores the address of the next node.</span>
+            </div>
+
+            <div class="concept-item">
+                <b>03 — LAST NODE</b>
+                <span>Points back to HEAD instead of pointing to NULL.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    CSLL &nbsp; | &nbsp; DATA STRUCTURES AND ALGORITHMS
+</footer>
+
+<script>
+
+let list = [];
+let historyCount = 0;
+
+function message(text) {
+    document.getElementById("status").textContent = text;
+}
+
+function log(action, detail) {
+
+    let area = document.getElementById("history");
+
+    if(historyCount === 0) {
+        area.innerHTML = "";
+    }
+
+    historyCount++;
+
+    let row = document.createElement("div");
+
+    let description = document.createElement("b");
+    description.textContent = action + ": " + detail;
+
+    let number = document.createElement("span");
+    number.textContent = "#" + historyCount;
+
+    row.appendChild(description);
+    row.appendChild(number);
+
+    area.prepend(row);
+}
+
+function render(highlight = -1) {
+
+    let area = document.getElementById("listArea");
+
+    area.innerHTML = "";
+
+    document.getElementById("count").textContent =
+        String(list.length).padStart(2,"0");
+
+    document.getElementById("head").textContent =
+        list.length ? list[0] : "NULL";
+
+    document.getElementById("tail").textContent =
+        list.length ? list[list.length-1] : "NULL";
+
+    if(list.length === 0) {
+
+        let empty = document.createElement("div");
+
+        empty.className = "empty";
+        empty.textContent = "Your circular list is empty.";
+
+        area.appendChild(empty);
+
+        return;
+    }
+
+    list.forEach(function(value,index) {
+
+        if(index === 0) {
+
+            let headLabel = document.createElement("div");
+
+            headLabel.style.width = "100%";
+            headLabel.style.textAlign = "center";
+            headLabel.style.color = "#d76b45";
+            headLabel.style.fontSize = "11px";
+            headLabel.style.fontWeight = "bold";
+            headLabel.textContent = "HEAD ↓";
+
+            area.appendChild(headLabel);
+        }
+
+        let node = document.createElement("div");
+
+        node.className = "node";
+
+        if(index === highlight) {
+            node.classList.add("highlight");
+        }
+
+        let data = document.createElement("div");
+        data.className = "node-value";
+        data.textContent = value;
+
+        let pointer = document.createElement("div");
+        pointer.className = "pointer";
+        pointer.textContent = "→";
+
+        node.appendChild(data);
+        node.appendChild(pointer);
+
+        area.appendChild(node);
+
+        let arrow = document.createElement("span");
+        arrow.className = "arrow";
+        arrow.textContent = "➜";
+
+        area.appendChild(arrow);
+
+    });
+
+    let loop = document.createElement("div");
+
+    loop.className = "loop";
+    loop.textContent = "↶ LAST NODE → HEAD (CIRCULAR CONNECTION)";
+
+    area.appendChild(loop);
+}
+
+function getValue() {
+
+    let value = document.getElementById("value").value.trim();
+
+    if(value === "") {
+        message("Please enter a node value.");
+        return null;
+    }
+
+    return value;
+}
+
+function getPosition() {
+
+    let position = Number(
+        document.getElementById("position").value
+    );
+
+    if(!Number.isInteger(position) || position < 1) {
+        message("Enter a valid position starting from 1.");
+        return null;
+    }
+
+    return position;
+}
+
+function insertBegin() {
+
+    let value = getValue();
+
+    if(value === null) return;
+
+    list.unshift(value);
+
+    render(0);
+
+    message(value + " inserted at the beginning. Tail now connects to HEAD.");
+
+    log("INSERT BEGIN",value);
+
+    document.getElementById("value").value = "";
+}
+
+function insertEnd() {
+
+    let value = getValue();
+
+    if(value === null) return;
+
+    list.push(value);
+
+    render(list.length-1);
+
+    message(value + " inserted at the end. New tail connects to HEAD.");
+
+    log("INSERT END",value);
+
+    document.getElementById("value").value = "";
+}
+
+function insertAt() {
+
+    let value = getValue();
+
+    if(value === null) return;
+
+    let position = getPosition();
+
+    if(position === null) return;
+
+    if(position > list.length+1) {
+        message("Invalid position. Maximum position is " +
+        (list.length+1) + ".");
+        return;
+    }
+
+    list.splice(position-1,0,value);
+
+    render(position-1);
+
+    message(value + " inserted at position " + position + ".");
+
+    log("INSERT POSITION",value + " at " + position);
+
+    document.getElementById("value").value = "";
+}
+
+function deleteBegin() {
+
+    if(list.length === 0) {
+        message("List is empty. Nothing to delete.");
+        return;
+    }
+
+    let removed = list.shift();
+
+    render();
+
+    message(removed + " deleted from beginning. HEAD updated.");
+
+    log("DELETE BEGIN",removed);
+}
+
+function deleteEnd() {
+
+    if(list.length === 0) {
+        message("List is empty. Nothing to delete.");
+        return;
+    }
+
+    let removed = list.pop();
+
+    render();
+
+    message(removed + " deleted from end. Tail now connects to HEAD.");
+
+    log("DELETE END",removed);
+}
+
+function deleteAt() {
+
+    let position = getPosition();
+
+    if(position === null) return;
+
+    if(position > list.length) {
+        message("Invalid position. Node does not exist.");
+        return;
+    }
+
+    let removed = list.splice(position-1,1)[0];
+
+    render();
+
+    message(removed + " deleted from position " + position + ".");
+
+    log("DELETE POSITION",removed + " at " + position);
+}
+
+function search() {
+
+    let value = getValue();
+
+    if(value === null) return;
+
+    let position = list.indexOf(value);
+
+    if(position === -1) {
+
+        message(value + " was not found in the circular linked list.");
+
+        log("SEARCH",value + " not found");
+
+    } else {
+
+        render(position);
+
+        message(value + " found at position " + (position+1) + ".");
+
+        log("SEARCH",value + " found at " + (position+1));
+
+    }
+
+}
+
+function resetList() {
+
+    list = [];
+
+    render();
+
+    message("Circular linked list reset successfully.");
+
+    log("RESET","List cleared");
+
+    document.getElementById("value").value = "";
+    document.getElementById("position").value = "";
+}
+
+render();
+
+</script>
+
+</body>
+</html>

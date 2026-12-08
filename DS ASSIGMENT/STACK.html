@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack Visualizer - DSA Project</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: white;
+}
+
+header {
+    background: #151d35;
+    text-align: center;
+    padding: 30px;
+    border-bottom: 2px solid #7c3aed;
+}
+
+header h1 {
+    color: #a78bfa;
+    font-size: 32px;
+}
+
+header p {
+    color: #cbd5e1;
+    margin-top: 10px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.panel {
+    background: #151d35;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+}
+
+h2 {
+    color: #c4b5fd;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    background: #0b1020;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px 16px;
+    margin: 5px 2px;
+    border: none;
+    border-radius: 8px;
+    background: #7c3aed;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+.pop {
+    background: #e04465;
+}
+
+.peek {
+    background: #0284c7;
+}
+
+.reset {
+    background: #475569;
+}
+
+.stack-area {
+    height: 310px;
+    width: 190px;
+    margin: 25px auto 10px;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px;
+    gap: 5px;
+    border-left: 4px solid #a78bfa;
+    border-right: 4px solid #a78bfa;
+    border-bottom: 5px solid #a78bfa;
+}
+
+.block {
+    width: 100%;
+    height: 48px;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, #7c3aed, #4f46e5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 18px;
+    animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.status {
+    background: #0b1020;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    color: #a78bfa;
+    min-height: 45px;
+}
+
+.history {
+    margin-top: 20px;
+    max-height: 150px;
+    overflow-y: auto;
+    color: #cbd5e1;
+}
+
+.history p {
+    padding: 10px;
+    border-bottom: 1px solid #334155;
+}
+
+.info {
+    margin-top: 35px;
+    text-align: center;
+    color: #94a3b8;
+    line-height: 1.8;
+}
+
+@media(max-width: 650px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>STACK VISUALIZER</h1>
+    <p>Data Structures and Algorithms | LIFO Principle</p>
+</header>
+
+<div class="container">
+
+<div class="dashboard">
+
+<div class="panel">
+
+    <h2>Stack Operations</h2>
+
+    <input type="number" id="value"
+    placeholder="Enter an element">
+
+    <button onclick="push()">PUSH ↑</button>
+    <button class="pop" onclick="pop()">POP ↓</button>
+    <button class="peek" onclick="peek()">PEEK</button>
+    <button class="reset" onclick="resetStack()">RESET</button>
+
+    <div class="status" id="status">
+        Welcome! Start performing stack operations.
+    </div>
+
+    <h2 style="margin-top:25px;">
+        Operation History
+    </h2>
+
+    <div class="history" id="history">
+        <p>No operations yet.</p>
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <h2 style="text-align:center;">
+        Stack Visualization
+    </h2>
+
+    <p style="text-align:center;">
+        TOP → <span id="top">-1</span>
+    </p>
+
+    <div class="stack-area" id="stack"></div>
+
+    <p style="text-align:center;">
+        Elements: <span id="count">0</span> / 5
+    </p>
+
+    <p style="text-align:center;color:#a78bfa;margin-top:15px;">
+        LIFO - Last In First Out
+    </p>
+
+</div>
+
+</div>
+
+<div class="info">
+
+    <h2>About Stack</h2>
+
+    <p>
+        A Stack is a linear data structure that follows
+        the LIFO (Last In First Out) principle.
+    </p>
+
+    <p>
+        PUSH - Insert an element |
+        POP - Delete an element |
+        PEEK - View top element
+    </p>
+
+    <p>DSA Mini Project</p>
+
+</div>
+
+</div>
+
+<script>
+
+let stack = [];
+const MAX = 5;
+
+function showMessage(msg) {
+    document.getElementById("status").innerText = msg;
+}
+
+function addHistory(msg) {
+
+    let history = document.getElementById("history");
+
+    if (history.innerText === "No operations yet.") {
+        history.innerHTML = "";
+    }
+
+    let p = document.createElement("p");
+    p.textContent = msg;
+
+    history.prepend(p);
+}
+
+function renderStack() {
+
+    let area = document.getElementById("stack");
+
+    area.innerHTML = "";
+
+    stack.forEach(function(value) {
+
+        let block = document.createElement("div");
+
+        block.className = "block";
+        block.textContent = value;
+
+        area.appendChild(block);
+
+    });
+
+    document.getElementById("top").innerText =
+        stack.length - 1;
+
+    document.getElementById("count").innerText =
+        stack.length;
+}
+
+function push() {
+
+    let input = document.getElementById("value");
+    let value = input.value;
+
+    if (value.trim() === "") {
+        showMessage("Please enter a value!");
+        return;
+    }
+
+    if (stack.length === MAX) {
+
+        showMessage("STACK OVERFLOW! Maximum capacity reached.");
+
+        addHistory("PUSH failed: Stack Overflow");
+
+        return;
+    }
+
+    stack.push(value);
+
+    showMessage(value + " pushed successfully!");
+
+    addHistory("PUSH: " + value);
+
+    input.value = "";
+
+    renderStack();
+}
+
+function pop() {
+
+    if (stack.length === 0) {
+
+        showMessage("STACK UNDERFLOW! Stack is empty.");
+
+        addHistory("POP failed: Stack Underflow");
+
+        return;
+    }
+
+    let removed = stack.pop();
+
+    showMessage("Removed element: " + removed);
+
+    addHistory("POP: " + removed);
+
+    renderStack();
+}
+
+function peek() {
+
+    if (stack.length === 0) {
+
+        showMessage("Stack is empty!");
+
+        return;
+    }
+
+    let top = stack[stack.length - 1];
+
+    showMessage("TOP ELEMENT: " + top);
+
+    addHistory("PEEK: " + top);
+}
+
+function resetStack() {
+
+    stack = [];
+
+    renderStack();
+
+    showMessage("Stack has been reset successfully!");
+
+    addHistory("RESET: Stack cleared");
+}
+
+renderStack();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queue Lab | DSA Visualizer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+    --green: #174c3c;
+    --dark: #17382f;
+    --cream: #f4f0e6;
+    --orange: #e77b45;
+    --yellow: #e7c86b;
+    --muted: #8a9487;
+    --white: #fffdf7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.topbar {
+    background: var(--green);
+    color: white;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--yellow);
+}
+
+.topbar small {
+    color: #c6d5c9;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+}
+
+.hero {
+    padding: 65px 8% 45px;
+    background: #e9e4d6;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero:after {
+    content: "FIFO";
+    position: absolute;
+    right: 4%;
+    bottom: -40px;
+    font-size: clamp(100px, 19vw, 220px);
+    font-weight: 800;
+    color: #174c3c09;
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: #d46d3d;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.05;
+    max-width: 700px;
+}
+
+.hero h1 span {
+    color: #df7543;
+}
+
+.hero p {
+    margin-top: 18px;
+    max-width: 500px;
+    line-height: 1.8;
+    color: #68756a;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid #e0dfd3;
+    border-radius: 5px;
+}
+
+.stat label {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    font-family: 'DM Mono', monospace;
+}
+
+.stat strong {
+    display: block;
+    font-size: 30px;
+    margin-top: 8px;
+    color: var(--green);
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid #deded2;
+    padding: 25px;
+    border-radius: 5px;
+}
+
+.section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #d46d3d;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    background: #f5f2e9;
+    border: 1px solid #d6d8cc;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    border-radius: 3px;
+    margin-bottom: 14px;
+    color: var(--dark);
+}
+
+input:focus {
+    border-color: var(--green);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+button {
+    border: none;
+    padding: 13px 10px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    transition: .2s;
+    border-radius: 3px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.enqueue {
+    background: var(--green);
+    color: white;
+}
+
+.dequeue {
+    background: var(--orange);
+    color: white;
+}
+
+.secondary {
+    background: #e7e4d8;
+    color: var(--dark);
+}
+
+.reset {
+    background: #f2e1d7;
+    color: #ad5634;
+}
+
+.status {
+    background: #edf1e9;
+    border-left: 4px solid var(--green);
+    padding: 13px;
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--green);
+}
+
+.queue-card {
+    background: var(--green);
+    color: white;
+    border-radius: 5px;
+    padding: 25px;
+    min-height: 350px;
+    overflow: hidden;
+}
+
+.queue-card .section-label {
+    color: var(--yellow);
+}
+
+.queue-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.queue-sub {
+    color: #b7c9bb;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.queue-track {
+    min-height: 175px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 15px 5px 20px;
+    border-bottom: 3px solid #a5bba8;
+    scrollbar-width: thin;
+}
+
+.queue-track:empty:after {
+    content: "Queue is empty — enqueue an element";
+    color: #b6c9bb;
+    font-size: 12px;
+    margin: auto;
+    text-align: center;
+}
+
+.element {
+    min-width: 65px;
+    height: 78px;
+    flex-shrink: 0;
+    background: var(--yellow);
+    color: #293d2e;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 17px;
+    font-weight: 500;
+    position: relative;
+    animation: enter .3s ease;
+}
+
+.element:first-child {
+    background: var(--orange);
+    color: white;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.queue-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    color: #c4d4c6;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.history-card {
+    margin-top: 22px;
+    background: var(--white);
+    padding: 25px;
+    border: 1px solid #deded2;
+}
+
+.history-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-list div {
+    padding: 12px 5px;
+    border-bottom: 1px solid #e8e5dc;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.history-list span {
+    color: #8a9487;
+    font-family: 'DM Mono', monospace;
+}
+
+.history-list b {
+    color: var(--green);
+}
+
+.concept {
+    margin-top: 22px;
+    padding: 28px;
+    background: #e8d9b9;
+    border-radius: 5px;
+}
+
+.concept h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 13px;
+}
+
+.concept p {
+    color: #59634e;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.concept strong {
+    color: var(--green);
+}
+
+.concept-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.concept-item {
+    border-top: 2px solid #a5a080;
+    padding-top: 12px;
+}
+
+.concept-item h3 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.concept-item p {
+    font-size: 11px;
+}
+
+footer {
+    margin-top: 35px;
+    padding: 25px;
+    text-align: center;
+    background: var(--green);
+    color: #c6d5c9;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@media(max-width:750px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 13px;
+    }
+
+    .stat strong {
+        font-size: 23px;
+    }
+
+    .concept-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 45px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="topbar">
+    <div class="logo">DSA<span>.</span>LAB</div>
+    <small>INTERACTIVE LEARNING / 02</small>
+</nav>
+
+<section class="hero">
+    <div class="eyebrow">DATA STRUCTURES / LINEAR STRUCTURE</div>
+
+    <h1>First In.<br><span>First Out.</span></h1>
+
+    <p>
+        Welcome to the Queue Lab. Explore how elements
+        enter and leave a queue, and discover the FIFO
+        principle through hands-on interaction.
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="stats">
+
+        <div class="stat">
+            <label>QUEUE SIZE</label>
+            <strong id="count">00</strong>
+        </div>
+
+        <div class="stat">
+            <label>FRONT ELEMENT</label>
+            <strong id="frontStat">—</strong>
+        </div>
+
+        <div class="stat">
+            <label>REAR ELEMENT</label>
+            <strong id="rearStat">—</strong>
+        </div>
+
+    </section>
+
+    <section class="main-grid">
+
+        <div class="card">
+
+            <div class="section-label">01 / CONTROLS</div>
+
+            <h2>Queue Operations</h2>
+
+            <input type="text" id="value"
+            placeholder="Enter an element..." maxlength="12">
+
+            <div class="buttons">
+
+                <button class="enqueue" onclick="enqueue()">
+                    + ENQUEUE
+                </button>
+
+                <button class="dequeue" onclick="dequeue()">
+                    − DEQUEUE
+                </button>
+
+                <button class="secondary" onclick="front()">
+                    FRONT
+                </button>
+
+                <button class="secondary" onclick="rear()">
+                    REAR
+                </button>
+
+                <button class="reset"
+                onclick="resetQueue()" style="grid-column:span 2">
+                    RESET QUEUE
+                </button>
+
+            </div>
+
+            <div class="status" id="status">
+                Ready! Enter an element to begin.
+            </div>
+
+        </div>
+
+        <div class="queue-card">
+
+            <div class="section-label">02 / LIVE VISUALIZATION</div>
+
+            <h2>The Queue</h2>
+
+            <p class="queue-sub">
+                Elements are served in the order they arrive.
+            </p>
+
+            <div class="queue-labels">
+                <span>← FRONT</span>
+                <span>REAR →</span>
+            </div>
+
+            <div class="queue-track" id="queue"></div>
+
+            <div class="queue-labels">
+                <span>FIRST TO LEAVE</span>
+                <span>LAST TO ENTER</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="history-card">
+
+        <div class="section-label">03 / ACTIVITY</div>
+
+        <h2>Operation History</h2>
+
+        <div class="history-list" id="history">
+            <div>No operations recorded yet.</div>
+        </div>
+
+    </section>
+
+    <section class="concept">
+
+        <div class="section-label">04 / KNOW YOUR CONCEPT</div>
+
+        <h2>What is a Queue?</h2>
+
+        <p>
+            A queue is a linear data structure that follows
+            <strong>FIFO (First In, First Out)</strong>.
+            The element inserted first is the first element
+            to be removed. Think of people waiting in a line:
+            the first person to arrive gets served first.
+        </p>
+
+        <div class="concept-grid">
+
+            <div class="concept-item">
+                <h3>ENQUEUE</h3>
+                <p>Adds a new element at the rear of the queue.</p>
+            </div>
+
+            <div class="concept-item">
+                <h3>DEQUEUE</h3>
+                <p>Removes an element from the front of the queue.</p>
+            </div>
+
+            <div class="concept-item">
+                <h3>PEEK</h3>
+                <p>Checks the front or rear element without removing it.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    DSA.LAB &nbsp; | &nbsp; QUEUE VISUALIZER
+    <br><br>
+    LEARN THE LOGIC. VISUALIZE THE STRUCTURE.
+</footer>
+
+<script>
+
+const MAX = 6;
+let queue = [];
+let operations = 0;
+
+function showMessage(message) {
+    document.getElementById("status").textContent = message;
+}
+
+function addHistory(action, detail) {
+
+    let history = document.getElementById("history");
+
+    if (operations === 0) {
+        history.innerHTML = "";
+    }
+
+    operations++;
+
+    let item = document.createElement("div");
+
+    let actionText = document.createElement("b");
+    actionText.textContent = action + " — " + detail;
+
+    let number = document.createElement("span");
+    number.textContent = "#" + operations;
+
+    item.appendChild(actionText);
+    item.appendChild(number);
+
+    history.prepend(item);
+}
+
+function render() {
+
+    let area = document.getElementById("queue");
+
+    area.innerHTML = "";
+
+    queue.forEach(function(value, index) {
+
+        let element = document.createElement("div");
+
+        element.className = "element";
+        element.textContent = value;
+
+        element.title = index === 0 ? "FRONT" : "QUEUE ELEMENT";
+
+        area.appendChild(element);
+
+    });
+
+    document.getElementById("count").textContent =
+        String(queue.length).padStart(2, "0");
+
+    document.getElementById("frontStat").textContent =
+        queue.length ? queue[0] : "—";
+
+    document.getElementById("rearStat").textContent =
+        queue.length ? queue[queue.length - 1] : "—";
+}
+
+function enqueue() {
+
+    let input = document.getElementById("value");
+    let value = input.value.trim();
+
+    if (value === "") {
+        showMessage("Please enter an element first.");
+        return;
+    }
+
+    if (queue.length >= MAX) {
+
+        showMessage("QUEUE OVERFLOW! The queue is full.");
+
+        addHistory("OVERFLOW", "Insertion rejected");
+
+        return;
+    }
+
+    queue.push(value);
+
+    showMessage(value + " successfully added to the rear.");
+
+    addHistory("ENQUEUE", value);
+
+    input.value = "";
+
+    render();
+}
+
+function dequeue() {
+
+    if (queue.length === 0) {
+
+        showMessage("QUEUE UNDERFLOW! There are no elements to remove.");
+
+        addHistory("UNDERFLOW", "Deletion rejected");
+
+        return;
+    }
+
+    let removed = queue.shift();
+
+    showMessage(removed + " removed from the front of the queue.");
+
+    addHistory("DEQUEUE", removed);
+
+    render();
+}
+
+function front() {
+
+    if (queue.length === 0) {
+        showMessage("Queue is empty. No front element.");
+        return;
+    }
+
+    showMessage("FRONT element: " + queue[0]);
+
+    addHistory("FRONT", queue[0]);
+}
+
+function rear() {
+
+    if (queue.length === 0) {
+        showMessage("Queue is empty. No rear element.");
+        return;
+    }
+
+    let last = queue[queue.length - 1];
+
+    showMessage("REAR element: " + last);
+
+    addHistory("REAR", last);
+}
+
+function resetQueue() {
+
+    queue = [];
+
+    render();
+
+    showMessage("Queue has been cleared successfully.");
+
+    addHistory("RESET", "Queue cleared");
+}
+
+document.getElementById("value").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") {
+            enqueue();
+        }
+    }
+);
+
+render();
+
+</script>
+
+</body>
+</html>
